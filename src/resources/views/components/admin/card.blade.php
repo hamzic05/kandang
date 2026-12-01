@@ -13,7 +13,7 @@
 @endphp
 
 <div {{ $attributes->merge([
-    'class' => "kartu {$tones['border']} p-[18px] flex flex-col justify-between gap-3"])}}>
+    'class' => "kartu {$tones['border']} p-[18px] flex flex-col justify-between gap-1"])}}>
     <div class="flex justify-between items-center">
        <div class="">
            <i class="fa-solid {{ $icon }} {{ $tones['icon'] }}"></i>

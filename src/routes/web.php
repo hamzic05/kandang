@@ -4,6 +4,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\Chickens\ChickenController;
+use App\Http\Controllers\Admin\Feed\FeedController;
 use App\Http\Controllers\Admin\Zone\ZoneChickenController;
 use App\Http\Controllers\Admin\Houses\HouseController;
 use App\Http\Controllers\Admin\LoginController;
@@ -61,9 +62,8 @@ Route::prefix('admin')
         )->name('houses.zones.additionalZone');
 
         Route::resource('zones', ZoneChickenController::class);
-
+        //feed
+        Route::resource('feed', FeedController::class);
         //medicine
-        Route::get('medicine/inventory', [MedicineController::class, 'inventory'])
-            ->name('medicine.inventory');
         Route::resource('medicine', MedicineController::class);
     });

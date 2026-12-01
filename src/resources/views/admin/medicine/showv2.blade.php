@@ -1,38 +1,39 @@
+@php
+    use App\Models\Medicine;
+
+    $medicine = Medicine::make(['id' => 1, 'code' => 'MED-001', 'name' => 'Vitamin B Complex', 'type' => 'Vitamin', 'brand' => 'PharmaCare', 'form' => 'Tablet', 'stock_unit' => '5 Strip', 'description' => 'Suplemen vitamin B kompleks untuk mendukung metabolisme energi.', 'img' => 'images (3).jpg', 'is_active' => true]);
+    $data = $medicine->only(['code', 'name', 'brand', 'type', 'stock_unit', 'description']);
+
+    // dd($feed);
+@endphp
+
 @extends('admin.index')
 
 @section('content')
     <x-partials.admin.header header="Informasi lengkap persediaan obat" title="Detail obat"/>
     <x-partials.admin.breadcrumb />
 
-    <div class="p-6 md:p-8 rounded-2xl border-garis bg-white shadow-[0_2px_16px_rgba(0,0,0,0.08)] overflow-hidden">
-        <div class="grid grid-cols-1 md:grid-cols-2 ">
-            <x-admin.medicine.section_header title="Vitamin B Complex" image="images/brands/images (3).jpg" image_width="w-full"/>
-    
-            <div class="flex flex-col gap-2">
-                <div class="border-b-4 pb-2 flex items-center">
-                    <h3 class="text-lg font-bold text-tinta">Info obat</h3>
-                </div>
+    <x-admin.cardv2 :title="$medicine->name" icon="fa-kit-medical">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <x-ui.image :src="'images/brands/medicine/' . $medicine->img" size="lg"></x-ui.image>
 
-                <div class="flex-1">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5">
-                        <x-ui.info_row label="Kode obat" text="MDC-001"/>
-                        <x-ui.info_row label="Tipe" text="Vitamin"/>
-                        <x-ui.info_row label="Brand" text="Vitachick"/>
-                        <x-ui.info_row label="Bentuk" text="Bubuk"/>
-                        <x-ui.info_row label="Stock" text="20"/>
-                        <x-ui.info_row label="Ketersediaan" text="Tersedia"/>
-                    </div>
-
-                    <x-ui.info_row label="Deskrisi" text="Lorem ipsum dolor sit amet consectetur adipisicing elit. At repellat nam quae odio labore facilis unde tempore dolor. Dolorem et quas dolores, maxime ducimus illo! Nulla asperiores sunt iure eum." text_weight="font-normal"/>
+            <div class="">
+                <h3 class="text-lg font-bold text-tinta">Info obat</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5">
+                    @foreach ($data as $col => $value)
+                        @if ($col === 'description')
+                            <x-ui.info_row :label="$col" :text="$value" text_weight="medium" class=" col-span-2"/>
+                        @else
+                            <x-ui.info_row :label="$col" :text="$value"/>
+                        @endif
+                    @endforeach
                 </div>
             </div>
         </div>
 
-        <div class="">
-            <div class="flex flex-col-reverse sm:flex-row sm:justify-between gap-3">
-                <x-ui.a_button route="admin.medicine.index" icon="fa-arrow-left" name="Kembali" class="gap-2"/>
-                <x-ui.a_button route="admin.medicine.edit" :params="[1]" icon="fa-pen-to-square" name="Edit obat" class="gap-2 text-white bg-hijau border border-tinta hover:bg-tinta hover:border-stone-400"/>
-            </div>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 mt-7">
+            <x-ui.a_button route="admin.medicine.index" icon="fa-arrow-left" name="Kembali" class="gap-2"/>
+            <x-ui.a_button route="admin.medicine.edit" :params="$medicine->id" icon="fa-pen-to-square" name="Edit obat" class="gap-2 text-white bg-hijau border border-tinta hover:bg-tinta hover:border-stone-400"/>
         </div>
-    </div>
+    </x-admin.cardv2>
 @endsection

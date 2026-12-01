@@ -1,6 +1,7 @@
 @props([
     'label' => '',
-    'name' => ''
+    'name' => '',
+    'value' => ''
 ])
 
 <div class="mb-3.5">
@@ -9,5 +10,5 @@
     {{ $attributes->merge([
         'class' => "field w-full rounded-lg border border-stone-300 text-sm outline-none px-3 py-2 focus:border-primary focus:ring-1 focus:ring-[#2f5d3a]"
     ])}}
-    ></textarea>
+    >{{ $value }}</textarea>
 </div>

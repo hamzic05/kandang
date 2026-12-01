@@ -2,6 +2,8 @@
     'name' => '',
     'label' => '',
     'type' => 'text',
+    'value' => '',
+    'end_icon' => '',
     'current_img' => null
 ])
 
@@ -11,7 +13,7 @@
     @endif
     
     <div @if ($type === 'file') data-dropzone="{{ $name }}" @endif class="relative {{ $type === 'file' ?  'max-w-[220px]' : ''}}">
-        <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}"
+        <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ $value }}"
             @if ($type !== 'password') value="{{ old($name) }}" @endif
             
             {{ $attributes->merge([
@@ -19,10 +21,10 @@
             ]) }}
             />
 
-        @if ($type === 'password')
-            <i id="{{ $name }}_toggle" class="fa-solid fa-eye-slash absolute right-3 top-1/2 -translate-y-1/2"></i>
+        @if ($end_icon !== '')
+            <i id="{{ $name }}_toggle" class="fa-solid {{ $end_icon }} absolute right-3 top-1/2 -translate-y-1/2"></i>
         @elseif ($type === 'file')
-            <x-globals.upimg :name="$name" :current_img="$current_img"/>
+            <x-globals.upimg :name="$name" :src="$current_img"/>
         @endif
 
     </div>

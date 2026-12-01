@@ -90,9 +90,9 @@
     </div>
 
     <div id="menu_pakan_obat"
-      class="grid grid-rows-[0fr] opacity-0 px-2 py-[3px] transition-all duration-300 ease-in-out">
+      class="grid grid-rows-[0fr] px-2 py-[3px] opacity-0 transition-all duration-300 ease-in-out">
       <div class="flex flex-col gap-1.5 overflow-hidden">
-        <a href="#" class="dropdownn_menu block">Pakan</a>
+        <a href="{{ route('admin.feed.index') }}" class="dropdownn_menu block">Pakan</a>
         <a href="{{ route('admin.medicine.index') }}" class="dropdown_menu block">Obat</a>
       </div>
     </div>

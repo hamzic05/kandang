@@ -5,7 +5,7 @@
     'name' => ''
 ])
 
-<a href="{{ route($route, $params) }}"
+<a href="{{ $route === '#' ? $route : route($route, $params) }}"
     {{ $attributes->except('src')->merge([
         'class' => "flex items-center justify-center rounded-[10px] px-3 py-[11px] text-[15px] font-medium text-stone-700 shadow-sm teks-lembut hover:bg-jalur transition-colors"
     ])}}

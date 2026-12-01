@@ -10,7 +10,7 @@
                     @csrf
                     <div class="field_container">
                         <x-ui.input label="Nama Pengguna" name="name" autocomplete="name" data-required></x-ui.input>
-                        <x-ui.input label="Kata sandi" name="password" type="password" autocomplete="current-password" data-required></x-ui.input>
+                        <x-ui.input label="Kata sandi" name="password" type="password" end_icon="fa-eye-slash" autocomplete="current-password" data-required></x-ui.input>
                     </div>
 
                     <div class="flex justify-between mb-3.5">

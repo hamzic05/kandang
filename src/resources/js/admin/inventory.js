@@ -76,7 +76,7 @@ function showModalDelete(modal, deleteCount) {
     if(!title || !message) return;
 
     title.textContent = "Hapus";
-    message.textContent = `Yakin ingin menghapus ${deleteCount} obat?`;
+    message.textContent = `Yakin ingin menghapus ${deleteCount} item?`;
 
     const cancleBtn = modal.querySelector("#confirm_cancel_delete");
     if(!cancleBtn) return;
@@ -112,16 +112,16 @@ function handleSelectAll(selectAllWrp, delEl, elements) {
 function handleToggleMode(toggle, elements, deleteBtn, selectAllWrp) {
     if(!toggle || !(elements instanceof NodeList) || !deleteBtn || !selectAllWrp) return;
     
-    let isActive = toggle.classList.toggle("actiive");
+    let isActive = toggle.classList.toggle("active");
     if(checkChecked(elements)) {
         uncheckAll(elements, selectAllWrp);
         hideDelete(deleteBtn);
     };
     
     toggle.querySelector("#icon_mode").className = isActive ? "fa-solid fa-xmark" : "fa-solid fa-list-check";
-    toggle.querySelector("#text_mode").textContent = isActive ? "Batal" : "Pilih obat";
+    toggle.querySelector("#text_mode").textContent = isActive ? "Batal" : "Pilih item";
     elements.forEach(checkbox => checkbox.classList.toggle("hidden")); 
-    selectAllWrp.classList.toggle("hidden"); 
+    selectAllWrp.classList.toggle('hidden');
 }
 
 function handleDelete(elements, modalDelete) {
@@ -140,11 +140,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalDelete = root.querySelector("#delete_modal");
     const checkboxItems = root.querySelectorAll(".item_checkbox");
     const selectAllWrp = root.querySelector("#select_all_wrapper");
-    const medicineContainer = root.querySelector("#medicine_container");
-    if(!toggleMode || !deleteBtn || checkboxItems === 0 || !medicineContainer) return;
+    const itemContainer = root.querySelector("#item_container");
+    if(!toggleMode || !deleteBtn || checkboxItems === 0 || !itemContainer) return;
 
     toggleMode.addEventListener('click', () => {handleToggleMode(toggleMode, checkboxItems, deleteBtn, selectAllWrp)});
-    medicineContainer.addEventListener('change', () => {
+    itemContainer.addEventListener('change', () => {
         checkChecked(checkboxItems) ? showDelete(deleteBtn) : hideDelete(deleteBtn);
     });
     selectAllWrp.addEventListener('change', () => {handleSelectAll(selectAllWrp, deleteBtn, checkboxItems)});

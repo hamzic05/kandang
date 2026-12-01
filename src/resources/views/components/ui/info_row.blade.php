@@ -1,12 +1,6 @@
-@props([
-    'label', 'text' => '',
-    'label_size' => 'text-sm',
-    'text_weight' => 'font-semibold',
-])
-
-<div {{ $attributes->merge([
+<div {{ $attributes->except('text_weight')->merge([
     'class' => 'border-b border-garis mt-2'
 ])}}>
-    <span class="{{ $label_size }} text-teks-lembut mb-1">{{ $label }}</span>
-    <p class="{{ $text_weight }} text-tinta">{{ $text }}</p>
+    <span class="text-sm text-teks-lembut mb-1">{{ $label }}</span>
+    <p class="{{ $attributes->has('text_weight') ? $attributes->get('text_weight') : 'font-semibold' }} text-tinta leading-relaxed">{{ $text }}</p>
 </div>
