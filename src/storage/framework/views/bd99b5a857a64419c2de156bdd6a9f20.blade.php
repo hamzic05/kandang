@@ -1,1 +1,0 @@
-components.globals.error_banner

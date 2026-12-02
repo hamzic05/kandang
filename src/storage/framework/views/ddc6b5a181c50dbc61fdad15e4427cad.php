@@ -1,1 +1,0 @@
-<div data-dash="kpi-total" class="rounded-[10px] border <?php echo e($tone->border()); ?>-tua px-4 py-2.5 text-sm whitespace-nowrap <?php echo e($tone->bg()); ?> <?php echo e($tone->text()); ?>"><?php echo e($value); ?> <?php echo e($label); ?></div><?php /**PATH C:\laragon\www\kandang\src\resources\views/components/ui/kpi-pill.blade.php ENDPATH**/ ?>

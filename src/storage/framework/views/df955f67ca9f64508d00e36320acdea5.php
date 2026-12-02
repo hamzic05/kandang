@@ -1,1 +1,0 @@
-<?php /**PATH C:\laragon\www\kandang\src\resources\views/admin/medicine/history/history.blade.php ENDPATH**/ ?>
