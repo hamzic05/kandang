@@ -1,1 +1,0 @@
-<div data-dash="kpi-total" class="rounded-[10px] border {{ $tone->border() }}-tua px-4 py-2.5 text-sm whitespace-nowrap {{ $tone->bg() }} {{ $tone->text() }}">{{ $value }} {{ $label }}</div>
