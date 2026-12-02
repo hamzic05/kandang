@@ -55,6 +55,12 @@ class Breadcrumb extends Component
                 ['title' => 'Detail Zona Kandang', 'url' => null],
             ],
 
+            //chickens
+            'admin.chickens.index' => [
+                ['title' => 'Manajemen Kelompok Ayam', 'url' => null],
+                ['title' => 'Kelompok Ayam', 'url' => null],
+            ],
+
             //health
             'admin.health.*' => [
                 ['title' => 'Kesehatan', 'url' => null],

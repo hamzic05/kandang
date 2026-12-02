@@ -61,6 +61,9 @@ Route::prefix('admin')
         )->name('houses.zones.additionalZone');
 
         Route::resource('zones', ZoneChickenController::class);
+        
+        //chickens
+        Route::resource('chickens', ChickenController::class);
 
         //medicine
         Route::get('medicine/inventory', [MedicineController::class, 'inventory'])
