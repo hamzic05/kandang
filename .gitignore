@@ -26,8 +26,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-/src/.env
-/src/vendor/
-/src/node_modules/
-/src/storage/*.key
-
+# Database lokal
+/project_telur_ayam
