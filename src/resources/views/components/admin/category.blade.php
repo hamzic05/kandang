@@ -1,17 +1,7 @@
-@php
-    $categories = [
-        "all" => "Semua",
-        "medicine" => "Obat",
-        "vitamin" => "Vitamin",
-        "vaccine" => "Vaksin",
-        "supplement" => "Suplemen"
-    ];
-    $activeCategory = request('category', 'all');
-@endphp
 <div class="flex justify-between items-center">
     <nav class="flex flex-wrap gap-2.5">
         @foreach ($categories as $category => $label)
-            <x-ui.a_button route="admin.medicine.index" 
+            <x-ui.a_button route="admin.{{ $tableName }}.index" 
             :params="['category' => $category]" 
             data-category="{{ $category }}"
             :aria-current="$activeCategory === $category ? 'page' : null"
@@ -20,5 +10,5 @@
         @endforeach
     </nav>
 
-    <x-ui.a_button route="admin.medicine.create" icon="fa-plus" name="Tambah obat" class="gap-2 text-white bg-hijau hover:bg-tinta"/>
+    <x-ui.a_button route="admin.{{ $tableName }}.create" icon="fa-plus" name="Tambah Item" class="gap-2 text-white bg-hijau hover:bg-tinta"/>
 </div>

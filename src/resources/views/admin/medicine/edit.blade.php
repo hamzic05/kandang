@@ -1,3 +1,10 @@
+@php
+    use App\Models\Medicine;
+
+    $medicine = Medicine::make(['id' => 1, 'code' => 'MED-001', 'name' => 'Vitamin B Complex', 'type' => 'Vitamin', 'brand' => 'PharmaCare', 'form' => 'Tablet', 'stock_unit' => '5 Strip', 'description' => 'Suplemen vitamin B kompleks untuk mendukung metabolisme energi.', 'img' => 'images (3).jpg', 'is_active' => true]);
+
+@endphp
+
 @extends('admin.index')
 
 @section('content')
@@ -7,73 +14,80 @@
     <form id="edit_form" data-edit action="" method="POST">
         @csrf
         @method('PUT')
+
         <div class="flex flex-col gap-[20px]">
-            <section class="p-[18px] flex flex-col gap-10 rounded-2xl border bg-white border-gray-100 shadow-[0_2px_16px_rgba(0,0,0,0.10)]">
+            <x-admin.cardv2 :title="'Informasi Dasar'" icon="fa-kit-medical">
                 <div class="grid grid-cols-1 lg:flex gap-y-5 gap-x-20">
-                    <x-admin.medicine.section_header number="1" title="Informasi dasar" icon="fa-kit-medical"/>
-                    
+                    <div class="w-[20%] rounded-2xl flex items-center justify-center mt-5 lg:mt-1">
+                        <i class="fa-solid fa-kit-medical text-7xl text-hijau"></i>
+                    </div>
+
                     <div class="flex-1">
                         <div class="grid grid-cols-2 gap-2.5">
-                            <x-ui.input data-origin="" label="Kode" name="code"></x-ui.input>
-                            <x-ui.input data-origin="" label="Nama obat" name="name"></x-ui.input>
+                            <x-ui.input data-origin="" label="Kode" name="code" :value="$medicine->code"></x-ui.input>
+                            <x-ui.input data-origin="" label="Nama obat" name="name" :value="$medicine->name"></x-ui.input>
                             <x-ui.select label="Tipe" name="type">
                                 <x-slot:options>
-                                    <option value="" disabled selected>Pilih tipe</option>
-                                    <option value="madicine">Obat</option>
-                                    <option value="vitamine">Vitamin</option>
-                                    <option value="vaccine">Vaksin</option>
-                                    <option value="supplement">Suplemen</option>
+                                    <option value="" disabled>Pilih tipe</option>
+                                    <option value="madicine" @selected($medicine->type === 'medicine')>Obat</option>
+                                    <option value="vitamine" @selected($medicine->type === 'vitamine')>Vitamin</option>
+                                    <option value="vaccine" @selected($medicine->type === 'vaccine')>Vaksin</option>
+                                    <option value="supplement" @selected($medicine->type === 'supplement')>Suplemen</option>
                                 </x-slot:options>
                             </x-ui.select>
                             <x-ui.select label="Bentuk" name="form">
                                 <x-slot:options>
-                                    <option value="" disabled selected>Pilih bentuk</option>
-                                    <option value="powder">Bubuk</option>
-                                    <option value="liquid">Cair</option>
-                                    <option value="tablet">Tablet</option>
-                                    <option value="injection">Suntik</option>
+                                    <option value="" disabled>Pilih bentuk</option>
+                                    <option value="powder" @selected($medicine->form === 'powder')>Bubuk</option>
+                                    <option value="liquid" @selected($medicine->form === 'liquid')>Cair</option>
+                                    <option value="tablet" @selected($medicine->form === 'tablet')>Tablet</option>
+                                    <option value="injection" @selected($medicine->form === 'injection')>Suntik</option>
                                 </x-slot:options>
                             </x-ui.select>
                         </div>
-                    </div>
+                    </div>                    
                 </div>
-            </section>
-        
-            <section class="p-[18px] flex flex-col gap-10 rounded-2xl border bg-white border-gray-100 shadow-[0_2px_16px_rgba(0,0,0,0.10)]">
+            </x-admin.cardv2>
+            
+            <x-admin.cardv2 :title="'Informasi persediaan'" icon="fa-cubes">
                 <div class="grid grid-cols-1 lg:flex gap-y-5 gap-x-20">
-                    <x-admin.medicine.section_header number="2" title="Informasi persediaan" icon="fa-cubes" icon_color="text-amber-600"/>
-        
+                    <div class="w-[20%] rounded-2xl flex items-center justify-center mt-5 lg:mt-1">
+                        <i class="fa-solid fa-cubes text-7xl text-kuning"></i>
+                    </div>
+
                     <div class="flex-1">
                         <div class="grid grid-cols-2 gap-2.5">
-                            <x-ui.input label="Brand" name="brand"></x-ui.input>
-                            <x-ui.input label="Stok" name="stock" type="number"></x-ui.input>
-                            <x-ui.select label="Ketersediaan" name="isActive">
+                            <x-ui.input label="Brand" name="brand" :value="$medicine->brand"></x-ui.input>
+                            <x-ui.input label="Stok" name="stock" :value="$medicine->stock_unit"></x-ui.input>
+                            <x-ui.select label="Ketersediaan" name="is_active">
                                 <x-slot:options>
                                     <option value="" disabled selected>Ketersediaan</option>
-                                    <option value="1">Tersedia</option>
-                                    <option value="0">Tidak tersedia</option>
+                                    <option value="1" @selected($medicine->is_active)>Tersedia</option>
+                                    <option value="0" @selected(!$medicine->is_active)>Tidak tersedia</option>
                                 </x-slot:options>
                             </x-ui.select>
-                            <x-ui.textarea label="Deskripsi" name="description"></x-ui.textarea>
+                            <x-ui.textarea label="Deskripsi" name="description" :value="$medicine->description"></x-ui.textarea>
                         </div>
-                    </div>
+                    </div>                    
                 </div>
-            </section>
+            </x-admin.cardv2>
 
-            <section class="p-[18px] flex flex-col gap-10 rounded-2xl border bg-white border-gray-100 shadow-[0_2px_16px_rgba(0,0,0,0.10)]">
+            <x-admin.cardv2 :title="'Informasi tambahan'" icon="fa-circle-info">
                 <div class="grid grid-cols-1 lg:flex gap-y-5 gap-x-20">
-                    <x-admin.medicine.section_header number="2" title="Informasi Tambahan" icon="fa-cubes" icon_color="text-amber-600"/>
-        
+                    <div class="w-[20%] rounded-2xl flex items-center justify-center mt-5 lg:mt-1">
+                        <i class="fa-solid fa-circle-info text-7xl text-blue-500"></i>
+                    </div>
+
                     <div class="flex-1">
                         <div class="grid grid-cols-2 gap-2.5">
                             <div class="">
-                                <x-ui.input label="Foto obat" name="image" type="file" current_img="images (3).jpg" accept="image/*" class="peer sr-only"></x-ui.input>
+                                <x-ui.input label="Foto obat" name="image" type="file" :current_img="'images/brands/medicine/' . $medicine->img" accept="image/*" class="peer sr-only"></x-ui.input>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
-    
+            </x-admin.cardv2>
+
             <div id="act_btn_container" class="py-[18px] rounded-2xl transition-all duration-300 ease-out transform opacity-0 translate-y-2 pointer-events-none">
                 <div class="flex justify-between">
                     <x-ui.div_button id="cancle_btn" icon="fa-xmark" name="Batalkan perubahan"/>

@@ -67,15 +67,51 @@ class Breadcrumb extends Component
             ],
 
             //feed and medicine
-
-            'admin.feed.*' => [
+            'admin.feed.index' => [
                 ['title' => 'Pakan dan Obat', 'url' => null],
                 ['title' => 'Pakan', 'url' => null],
             ],
 
-            'admin.medicine.*' => [
+            'admin.feed.create' => [
+                ['title' => 'Pakan dan Obat', 'url' => null],
+                ['title' => 'Pakan', 'url' => route('admin.feed.index')],
+                ['title' => 'Tambah pakan', 'url' => null],
+            ],
+
+            'admin.feed.edit' => [
+                ['title' => 'Pakan dan Obat', 'url' => null],
+                ['title' => 'Pakan', 'url' => route('admin.feed.index')],
+                ['title' => 'Edit pakan', 'url' => null],
+            ],
+
+            'admin.feed.show' => [
+                ['title' => 'Pakan dan Obat', 'url' => null],
+                ['title' => 'Pakan', 'url' => route('admin.feed.index')],
+                ['title' => 'Detail pakan', 'url' => null],
+            ],
+
+            // 
+            'admin.medicine.index' => [
                 ['title' => 'Pakan dan Obat', 'url' => null],
                 ['title' => 'Obat', 'url' => null],
+            ],
+
+            'admin.medicine.create' => [
+                ['title' => 'Pakan dan Obat', 'url' => null],
+                ['title' => 'Obat', 'url' => route('admin.medicine.index')],
+                ['title' => 'Tambah obat', 'url' => null],
+            ],
+
+            'admin.medicine.edit' => [
+                ['title' => 'Pakan dan Obat', 'url' => null],
+                ['title' => 'Obat', 'url' => route('admin.medicine.index')],
+                ['title' => 'Edit obat', 'url' => null],
+            ],
+
+            'admin.medicine.show' => [
+                ['title' => 'Pakan dan Obat', 'url' => null],
+                ['title' => 'Obat', 'url' => route('admin.medicine.index')],
+                ['title' => 'Detail obat', 'url' => null],
             ],
 
             'admin.vitamin.*' => [
