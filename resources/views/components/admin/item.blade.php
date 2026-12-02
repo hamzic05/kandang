@@ -4,30 +4,34 @@
 @endphp --}}
 <div data-dash="medicine" class="flex justify-between items-center border-b py-5">
     <div class="flex items-center gap-4">
-        <input type="checkbox" name="selected_{{ $getModelKey($model) }}s[]" value="{{ $model->id }}" class="item_checkbox hidden w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer">
+        <input type="checkbox" name="selected_{{ $getModelKey($model) }}s[]" value="{{ $model->id }}"
+            class="item_checkbox hidden w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer">
 
         <div class="flex gap-2.5 items-center">
             @if (!empty($model->img))
-                <div class="border border-tinta aspect-[4/3] max-w-[5rem] md:max-w-[7rem] items-center justify-center overflow-hidden rounded-2xl">
-                    <img src="{{ asset('images/brands/' . class_basename($model) . '/' . $model->img)}}" alt="" class="h-full w-full object-contain">
+                <div
+                    class="border border-tinta aspect-[4/3] max-w-[5rem] md:max-w-[7rem] items-center justify-center overflow-hidden rounded-2xl">
+                    <img src="{{ asset('images/brands/' . class_basename($model) . '/' . $model->img) }}" alt=""
+                        class="h-full w-full object-contain">
                 </div>
             @endif
 
             <div class="">
-                <a href="{{ route('admin.' . $getModelKey($model) . '.show', $model->id) }}" class="text-base text-hijau font-bold hover:underline transition-colors">{{ $model->name ?? "" }}</a>
-                <p class="mt-1.5 text-sm teks-lembut">{{ $model->type ?? "" }}</p>
+                <a href="{{ route('admin.' . $getModelKey($model) . '.show', [$getModelKey($model) => $model->getRouteKey()]) }}"
+                    class="text-base text-hijau font-bold hover:underline transition-colors">{{ $model->name ?? '' }}</a>
+                <p class="mt-1.5 text-sm teks-lembut">{{ $model->type ?? '' }}</p>
             </div>
         </div>
     </div>
 
     <div class="flex gap-3 md:gap-8 items-center">
         <div class="flex items-center gap-3.5">
-            <a class="edit text-hijau" 
-            href="{{ route('admin.' . $getModelKey($model) . '.edit', $model->id) }}">
+            <a class="edit text-hijau"
+                href="{{ route('admin.' . $getModelKey($model) . '.edit', [$getModelKey($model) => $model->getRouteKey()]) }}">
                 <i class="fa-solid fa-pen-to-square"></i>
             </a>
             <div class="max-w-[4.1rem]">
-                <h4 class="text-md text-hijau font-bold">{{ $model->stock_unit ?? ""}}</h4>
+                <h4 class="text-md text-hijau font-bold">{{ $model->stock_unit ?? '' }}</h4>
                 <p class="mt-1.5 text-sm teks-lembut">{{ $model->is_active ? 'tersedia' : 'tidak tersedia' }}</p>
             </div>
         </div>

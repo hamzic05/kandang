@@ -14,7 +14,8 @@ class Item extends Component
      * @param Model $model
      * @return string
      */
-    public function getModelKey(Model $model): string {
+    public function getModelKey(Model $model): string
+    {
         return str(class_basename($model))->snake('.')->toString();
     }
 
@@ -23,10 +24,7 @@ class Item extends Component
      */
     public function __construct(
         public ?Model $model = null
-    )
-    {
-
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

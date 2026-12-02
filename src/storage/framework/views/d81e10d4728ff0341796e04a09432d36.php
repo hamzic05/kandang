@@ -1,0 +1,1 @@
+<?php /**PATH C:\laragon\www\kandang\src\resources\views/admin/medicine/schedule/schedule.blade.php ENDPATH**/ ?>

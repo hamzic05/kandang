@@ -1,0 +1,1 @@
+components.globals.error_banner<?php /**PATH C:\laragon\www\kandang\src\storage\framework\views/bd99b5a857a64419c2de156bdd6a9f20.blade.php ENDPATH**/ ?>
