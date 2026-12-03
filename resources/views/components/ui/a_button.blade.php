@@ -1,3 +1,23 @@
+{{--
+    @component Link Button
+    @description Komponen tautan (<a>) bergaya tombol
+    
+    @logic -   
+    
+    @props
+    - route (string) : Nama route Laravel (default: '#').
+    - params (array) : Parameter tambahan untuk route() (default: []).
+    - icon (string)  : Class ikon FontAwesome Solid, misal 'fa-plus' (opsional).
+    - name (string)  : Teks label pada tombol.
+
+    @attributes (opsional)
+    - src (string)   : Path aset gambar sebagai pengganti/pendamping ikon (opsional).
+    - class (string) : Class CSS tambahan untuk menimpa styling default.
+
+    @example
+    <x-ui.a_button route="route_name" :params="param" icon="fa" name="label" />
+--}}
+
 @props([
     'route' => '#',
     'params' => [],

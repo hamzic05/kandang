@@ -1,3 +1,7 @@
+{{-- @php
+    dd($tone);
+@endphp --}}
+
 <div {{ $attributes->except('icon_color')->merge([
     'class' => "relative kartu flex flex-col justify-between {$tone->border()}  p-[18px] space-y-3"])}}>
     <div class="flex justify-between items-center">

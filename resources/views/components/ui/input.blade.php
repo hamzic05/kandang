@@ -1,11 +1,29 @@
-@props([
-    'name' => '',
-    'label' => '',
-    'type' => 'text',
-    'value' => '',
-    'end_icon' => '',
-    'current_img' => null
-])
+{{--
+    @component input
+    @description Komponen untuk membuat field input yang sesuai dengan type yang dipilih
+    
+    @logic 
+    - app/View/Components/ui/Input.php
+    
+    @props
+    - name (string) = digunakan untuk menentukan for(label), drop-zone(type="file"), input(id, name, old value), id end_icon($name + _toggle), upimg(name), error (name)
+    - label = digunakan pada tag label
+    - type = digunakan untuk menentukan tipe input
+    - value = digunakan untuk mencantumkan default value input
+    - end_icon = digunakan untuk menambahkan icon di paling kanan input
+    - current_img = digunakan untuk mencantumkan default image
+
+    @attributes (opsional)
+    -
+
+    @example
+    <x-ui.input data-origin="" label="Nama obat" name="name"></x-ui.input>
+    <x-ui.input label="Foto obat" name="image" type="file" accept="image/*" class="peer sr-only"></x-ui.input>
+
+--}}
+{{-- @php
+    dd($type);
+@endphp --}}
 
 <div class="mb-3.5">
     @if (!empty($label))

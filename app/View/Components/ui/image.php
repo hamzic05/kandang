@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\ui;
+namespace App\View\Components\Ui;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -10,18 +10,6 @@ class image extends Component
 {
     public string $size;
 
-    /**
-     * @param string $size
-     * @return string
-     */
-    function getSize(string $size): string {
-        return match($size) {
-            'sm' => 'size-12 rounded-lg',
-            'md' => 'size-20 rounded-xl',
-            'lg' => 'size-52 rounded-2xl',
-            default => 'size-20 rounded-xl'
-        };
-    }
     /**
      * Create a new component instance.
      */
@@ -39,5 +27,18 @@ class image extends Component
     public function render(): View|Closure|string
     {
         return view('components.ui.image');
+    }
+
+    /**
+     * @param string $size
+     * @return string
+     */
+    function getSize(string $size): string {
+        return match($size) {
+            'sm' => 'size-12 rounded-lg',
+            'md' => 'size-25 rounded-xl',
+            'lg' => 'size-52 rounded-2xl',
+            default => 'size-20 rounded-xl'
+        };
     }
 }

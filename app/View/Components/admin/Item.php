@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\admin;
+namespace App\View\Components\Admin;
 
 use App\Models\Medicine;
 use Closure;
@@ -10,15 +10,6 @@ use Illuminate\View\Component;
 
 class Item extends Component
 {
-    /**
-     * @param Model $model
-     * @return string
-     */
-    public function getModelKey(Model $model): string
-    {
-        return str(class_basename($model))->snake('.')->toString();
-    }
-
     /**
      * Create a new component instance.
      */
@@ -32,5 +23,13 @@ class Item extends Component
     public function render(): View|Closure|string
     {
         return view('components.admin.item');
+    }
+
+    /**
+     * @param Model $model
+     * @return string
+     */
+    public function getModelKey(Model $model): string {
+        return str(class_basename($model))->snake('.')->toString();
     }
 }

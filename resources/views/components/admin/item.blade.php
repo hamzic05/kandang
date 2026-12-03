@@ -7,12 +7,10 @@
         <input type="checkbox" name="selected_{{ $getModelKey($model) }}s[]" value="{{ $model->id }}"
             class="item_checkbox hidden w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer">
 
-        <div class="flex gap-2.5 items-center">
+        <div class="flex items-center gap-1.5">
             @if (!empty($model->img))
-                <div
-                    class="border border-tinta aspect-[4/3] max-w-[5rem] md:max-w-[7rem] items-center justify-center overflow-hidden rounded-2xl">
-                    <img src="{{ asset('images/brands/' . class_basename($model) . '/' . $model->img) }}" alt=""
-                        class="h-full w-full object-contain">
+                <div class="flex justify-center items-center border border-tinta overflow-hidden rounded-2xl">
+                    <x-ui.image size="md" :src="asset('images/brands/' . class_basename($model) . '/' . $model->img)"></x-ui.image>
                 </div>
             @endif
 

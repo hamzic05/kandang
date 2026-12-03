@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\ui;
+namespace App\View\Components\Ui;
 
 use App\View\Enums\Tone;
 use Closure;
@@ -10,17 +10,14 @@ use Illuminate\View\Component;
 class Progresring extends Component
 {
     public Tone $tone;
-
-    public int $current;
-    public int $target;
     public int $percentage = 0;
     /**
      * Create a new component instance.
      */
     public function __construct(
         public string $unit,
-        string|int $current = 0,
-        string|int $target = 0,
+        public string|int $current = 0,
+        public string|int $target = 0,
         string $tone = 'default'
     )
     {

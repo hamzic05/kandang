@@ -1,3 +1,19 @@
+{{--
+    @component Button
+    @description Tombol submit standar dengan gaya default hijau
+    
+    @logic -   
+    
+    @props
+    - label (string) = Label tombol, default Button
+
+    @attributes (opsional)
+    - icon (fa) = fa icon di sisi kanan
+
+    @example
+    <x-ui.button label="label" />
+--}}
+
 @props([
     'label' => "Button"
 ])

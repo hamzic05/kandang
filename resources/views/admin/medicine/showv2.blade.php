@@ -14,15 +14,17 @@
     <x-partials.admin.breadcrumb />
 
     <x-admin.cardv2 :title="$medicine->name" icon="fa-kit-medical">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-            <x-ui.image :src="'images/brands/medicine/' . $medicine->img" size="lg"></x-ui.image>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-5">
+            <div class="flex justify-center items-center border border-tinta overflow-hidden rounded-2xl">
+                <x-ui.image :src="asset('images/brands/medicine/' . $medicine->img)" size="lg"></x-ui.image>
+            </div>
 
             <div class="">
                 <h3 class="text-lg font-bold text-tinta">Info obat</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
                     @foreach ($data as $col => $value)
                         @if ($col === 'description')
-                            <x-ui.info_row :label="$col" :text="$value" text_weight="medium" class=" col-span-2"/>
+                            <x-ui.info_row :label="$col" :text="$value" class="sm:col-span-2" style="font-weight: 400"/>
                         @else
                             <x-ui.info_row :label="$col" :text="$value"/>
                         @endif

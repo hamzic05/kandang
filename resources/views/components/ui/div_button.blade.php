@@ -1,3 +1,21 @@
+{{--
+    @component Tombol standar
+    @description Tombol biasa (!== submit && !== link), digunakan seperti untuk pemicu triger (js) dll.
+    
+    @logic -   
+    
+    @props
+    - icon (fa) (opsional) = fa icon di sisi kiri name/label
+    - name (string) = Label tombol, default Button
+
+    @attributes (opsional)
+    - icon_id (string) = id icon
+    - text_id (string) = id label
+
+    @example
+    <x-ui.div_button icon="fa" icon_id="ic_id" name="Button" text_id="t_id"/>
+--}}
+
 @props([
     'icon' => '',
     'name' => 'button'

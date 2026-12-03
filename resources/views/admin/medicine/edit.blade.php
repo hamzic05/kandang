@@ -29,7 +29,7 @@
                             <x-ui.select label="Tipe" name="type">
                                 <x-slot:options>
                                     <option value="" disabled>Pilih tipe</option>
-                                    <option value="madicine" @selected($medicine->type === 'medicine')>Obat</option>
+                                    <option value="medicine" @selected($medicine->type === 'medicine')>Obat</option>
                                     <option value="vitamine" @selected($medicine->type === 'vitamine')>Vitamin</option>
                                     <option value="vaccine" @selected($medicine->type === 'vaccine')>Vaksin</option>
                                     <option value="supplement" @selected($medicine->type === 'supplement')>Suplemen</option>
