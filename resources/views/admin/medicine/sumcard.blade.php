@@ -18,7 +18,7 @@
 @endphp
 
 <section id="category_container" aria-label="Angka ringkas" class="flex flex-col gap-4">
-    <x-admin.cardv2 title="Jadwal hari ini" icon="fa-calendar-day" class="col-span-2">
+    <x-admin.cardv2 title="Jadwal hari ini" icon="fa-calendar-day" class="col-span-2" >
         <x-slot:meta>{{ $schedules->where('done', true)->count() . ' dari ' . $schedules->count() . ' selesai' }}</x-slot:meta>
         <x-ui.timeline :data="$schedules"></x-ui.timeline>
     </x-admin.cardv2>

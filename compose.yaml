@@ -1,17 +1,100 @@
+# services:
+#   laravel:
+#     image: laravel13
+#     container_name: laravel13-app
+#     working_dir: /var/www/html
+#     volumes:
+#       - ./src:/var/www/html
+#     ports:
+#       - "8001:8000"
+#     command: php artisan serve --host=0.0.0.0 --port=8000
+#     networks:
+#       - mysql-network
+#     restart: unless-stopped
+
+# networks:
+#   mysql-network:
+#     external: true
+
+
+
 services:
-  laravel:
-    image: laravel13
-    container_name: laravel13-app
+  # Laravel PHP 8.4
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel_app
+    restart: unless-stopped
     working_dir: /var/www/html
     volumes:
-      - ./src:/var/www/html
+      - .:/var/www/html
     ports:
-      - "8001:8000"
-    command: php artisan serve --host=0.0.0.0 --port=8000
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
     networks:
-      - mysql-network
-    restart: unless-stopped
+      - laravel_network
 
+  # Node.js 22 - NPM & Vite
+  node:
+    image: node:22-alpine
+    container_name: laravel_node
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "5173:5173"
+    command: tail -f /dev/null
+    networks:
+      - laravel_network
+
+  # MySQL 8.0
+  mysql:
+    image: mysql:8.0
+    container_name: laravel_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: projek_kandang
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - laravel_network
+
+  # phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: laravel_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "8080:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - laravel_network
+
+# Docker Network
 networks:
-  mysql-network:
-    external: true
+  laravel_network:
+    driver: bridge
+
+# Persistent Database
+volumes:
+  mysql_data:
