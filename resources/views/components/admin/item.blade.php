@@ -1,16 +1,12 @@
-{{-- @props(['id', 'img' => '', 'name' => '', 'type' => '', 'stock' => '', 'is_active' => true]) --}}
-{{-- @php
-    dd($model)
-@endphp --}}
 <div data-dash="medicine" class="flex justify-between items-center border-b py-5">
     <div class="flex items-center gap-4">
         <input type="checkbox" name="selected_{{ $getModelKey($model) }}s[]" value="{{ $model->id }}"
             class="item_checkbox hidden w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer">
 
         <div class="flex items-center gap-1.5">
-            @if (!empty($model->img))
+            @if (!empty($model->image))
                 <div class="flex justify-center items-center border border-tinta overflow-hidden rounded-2xl">
-                    <x-ui.image size="md" :src="asset('images/brands/' . class_basename($model) . '/' . $model->img)"></x-ui.image>
+                    <x-ui.image size="md" :src="Storage::url($model->image)"></x-ui.image>
                 </div>
             @endif
 

@@ -5,15 +5,40 @@ namespace App\Http\Controllers\Admin\Medicine;
 use App\Http\Controllers\Controller;
 use App\Models\Medicine;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Validator;
 
 class MedicineController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.medicine.medicine');
+        $search = trim($request->query('q', ''));
+        $category = $request->query('category', 'all');
+
+        $medicines = Medicine::query()
+            // Search
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('code', 'LIKE', "%{$search}%")
+                        ->orWhere('name', 'LIKE', "%{$search}%")
+                        ->orWhere('brand', 'LIKE', "%{$search}%")
+                        ->orWhere('type', 'LIKE', "%{$search}%");
+                });
+            })
+            ->when($category !== 'all', function ($query) use ($category) {
+                $query->where('type', $category);
+            })
+
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        $categories = Medicine::query()->distinct()->orderBy('type')->pluck('type');
+
+        return view('admin.medicine.medicine', compact('medicines', 'categories'));
     }
 
     /**
@@ -21,7 +46,7 @@ class MedicineController extends Controller
      */
     public function create()
     {
-        return view("admin.medicine.create");
+        return view('admin.medicine.create');
     }
 
     /**
@@ -33,13 +58,13 @@ class MedicineController extends Controller
         $data = $request->validate([
             'code' => 'required|string|max:30|unique:medicines,code',
             'name' => 'required|string|max:100',
-            'type' => 'required|in:medicine,vitamine,vaccine, supplement',
+            'type' => 'required|in:medicine,vitamine,vaccine,supplement',
+            'form' => 'required|in:powder,liquid,tablet,injection',
             'brand' => 'nullable|max:100',
-            'stock' => 'required|integer|min:0',
             'stock_unit' => 'required|string|max:20',
             'description' => 'nullable|string',
             'is_active' => 'required|boolean',
-            'image' => 'nullable|mimes:png,jpg,jpeg|max:2048'
+            'image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
@@ -54,29 +79,85 @@ class MedicineController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Medicine $medicine)
     {
-        return view('admin.medicine.showv2');
+        $data = $medicine->only(['code', 'name', 'brand', 'type', 'stock_unit', 'description']);
+        return view('admin.medicine.showv2', compact('medicine', 'data'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Medicine $medicine)
     {
-        return view('admin.medicine.edit');
+        return view('admin.medicine.edit', compact('medicine'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id) {}
+    public function update(Request $request, string $id)
+    {
+        $medicine = Medicine::findOrFail($id);
+
+        $validate = $request->validate([
+            'code' => 'required|string|max:30|unique:medicines,code,' . $medicine->id,
+            'name' => 'required|string|max:100',
+            'type' => 'required|in:medicine,vitamine,vaccine,supplement',
+            'form' => 'required|in:powder,liquid,tablet,injection',
+            'brand' => 'nullable|max:100',
+            'stock_unit' => 'required|string|max:20',
+            'description' => 'nullable|string',
+            'is_active' => 'required|boolean',
+            'image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
+        ]);
+
+        if ($request->hasFile('image')) {
+            if ($medicine->image && Storage::disk('public')->exists($medicine->img)) {
+                Storage::disk('public')->delete($medicine->img);
+            }
+
+            $validated['image'] = $request->file('image')->store('medicine', 'public');
+        }
+
+        $medicine->update($validate);
+
+        return redirect()->route('admin.medicine.index');
+    }
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)
     {
-        //
+        $medicine = Medicine::findOrFail($id);
+
+        if ($medicine->image && Storage::disk('public')->exists($medicine->image)) {
+            Storage::disk('public')->delete($medicine->image);
+        }
+
+        $medicine->delete();
+
+        return redirect()->route('admin.medicine.index');
+    }
+
+    public function bulkDestroy(Request $request)
+    {
+        $validated = $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'required|integer|distinct|exists:medicines,id'
+        ]);
+
+        $medicines = Medicine::whereIn('id', $validated['ids'])->get();
+
+        foreach ($medicines as $medicine) {
+            if ($medicine->image && Storage::disk('public')->exists($medicine->image)) {
+                Storage::disk('public')->delete($medicine->image);
+            }
+        }
+
+        $medicine->delete();
+
+        return redirect()->route('admin.medicine.index');
     }
 }

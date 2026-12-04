@@ -1,8 +1,8 @@
 <div class="flex justify-between items-center">
     <nav class="flex flex-wrap gap-2.5">
         @foreach ($categories as $category => $label)
-            <x-ui.a_button route="admin.{{ $tableName }}.index" 
-            :params="['category' => $category]" 
+            <x-ui.a_button route="admin.{{ $tableName }}.index"
+            :params="array_merge(request()->query(), ['category' => $category])"
             data-category="{{ $category }}"
             :aria-current="$activeCategory === $category ? 'page' : null"
             :name="$label"

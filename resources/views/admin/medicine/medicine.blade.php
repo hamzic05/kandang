@@ -4,7 +4,7 @@
     <x-partials.admin.header header="Manajemen kesehatan" title="Vitamin dan obat"/>
     <x-partials.admin.breadcrumb />
 
-    @include('admin.medicine.sumcard')
+    {{-- @include('admin.medicine.sumcard') --}}
 
     @include('admin.medicine.inventory')
 
