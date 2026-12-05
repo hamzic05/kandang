@@ -1,10 +1,3 @@
-{{-- @php
-    use App\Models\Medicine;
-
-    $medicine = Medicine::make(['id' => 1, 'code' => 'MED-001', 'name' => 'Vitamin B Complex', 'type' => 'Vitamin', 'brand' => 'PharmaCare', 'form' => 'Tablet', 'stock_unit' => '5 Strip', 'description' => 'Suplemen vitamin B kompleks untuk mendukung metabolisme energi.', 'img' => 'images (3).jpg', 'is_active' => true]);
-
-@endphp --}}
-
 @extends('admin.index')
 
 @section('content')

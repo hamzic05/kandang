@@ -1,4 +1,5 @@
-<section data-inventory aria-label="Persediaan Obat" class="p-[18px] border border-garis rounded-2xl overflow-hidden bg-white">
+<section data-inventory aria-label="Persediaan Obat"
+    class="p-[18px] border border-garis rounded-2xl overflow-hidden bg-white">
     <div class="flex flex-col gap-4.5">
         <div class="flex items-center justify-between">
             <h2 class="text-xl font-semibold text-tinta">Persediaan obat</h2>
@@ -7,22 +8,20 @@
 
         {{-- @include('admin.medicine.category') --}}
         <x-admin.category :categories="$categories" tableName="medicine"></x-admin.category>
-        <x-ui.search name="q" placeholder="Cari obat..." :action="route('admin.medicine.index')"/>
+        <x-ui.search name="q" placeholder="Cari obat..." :action="route('admin.medicine.index')" />
 
         <div class="p-[18px] border border-hijau rounded-2xl">
-            <form id="inventory_form" class=""  action="{{ route('admin.medicine.destroy', $medicine->id) }}" method="POST">
+            <form id="inventory_form" class="" action="" method="POST">
                 @csrf
                 @method('DELETE')
                 <div class="flex justify-between mb-5">
                     <div class="">
                         <div id="select_all_wrapper" class="hidden">
                             <div class=" flex justify-end items-center gap-2">
-                                <input
-                                    type="checkbox"
-                                    id="select_all_checkbox"
-                                    class="w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer"
-                                >
-                                <label for="select_all_checkbox" class="text-sm font-semibold text-stone-700 cursor-pointer">
+                                <input type="checkbox" id="select_all_checkbox"
+                                    class="w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer">
+                                <label for="select_all_checkbox"
+                                    class="text-sm font-semibold text-stone-700 cursor-pointer">
                                     Pilih Semua
                                 </label>
                             </div>
@@ -30,9 +29,11 @@
                     </div>
 
                     <div id="dc_container" class="flex gap-3.5">
-                        <x-ui.div_button id="delete_btn" icon="fa-trash-can" name="Hapus" class="whitespace-nowrap bg-red-700 hover:bg-red-800 text-white transition-all duration-100 ease-out transform opacity-0 pointer-events-none"/>
+                        <x-ui.div_button id="delete_btn" icon="fa-trash-can" name="Hapus"
+                            class="whitespace-nowrap bg-red-700 hover:bg-red-800 text-white transition-all duration-100 ease-out transform opacity-0 pointer-events-none" />
 
-                        <x-ui.div_button id="toggle_mode" icon="fa-list-check" icon_id="icon_mode" text_id="text_mode" name="Pilih item" class="whitespace-nowrap bg-hijau text-white hover:bg-tinta"/>
+                        <x-ui.div_button id="toggle_mode" icon="fa-list-check" icon_id="icon_mode" text_id="text_mode"
+                            name="Pilih item" class="whitespace-nowrap bg-hijau text-white hover:bg-tinta" />
                     </div>
                 </div>
 
@@ -43,7 +44,7 @@
                         @endforeach
                     </div>
                 </div>
-                <x-globals.confirm_del/>
+                <x-globals.confirm_del />
             </form>
         </div>
     </div>

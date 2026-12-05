@@ -109,7 +109,7 @@ class MedicineController extends Controller
             'stock_unit' => 'required|string|max:20',
             'description' => 'nullable|string',
             'is_active' => 'required|boolean',
-            'image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
+            'image' => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
