@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\globals;
+namespace App\View\Components\Globals;
 
 use Closure;
 use Illuminate\Contracts\View\View;

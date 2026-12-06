@@ -15,9 +15,13 @@
     <x-ui.image size="md" :src="asset('images/brands/' . class_basename($model) . '/' . $model->img)"></x-ui.image>
 --}}
 
-
+{{-- {{ dd($src) }} --}}
 <div {{ $attributes->merge([
     'class' => $size . 'flex items-center justify-center overflow-hidden'
 ])}}>
-    <img src="{{ asset($src) }}" alt="" class="w-full h-full object-cover">
+    <img {{ $imgBag->merge([
+        'src' => $src ? asset($src) : null,
+        'alt' => '',
+        'class' => 'w-full h-full object-cover'
+    ])}}>
 </div>

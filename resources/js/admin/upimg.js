@@ -1,3 +1,45 @@
+document.addEventListener('DOMContentLoaded', async function () {
+    const zone = document.querySelector('[data-dropzone]');
+    if(!zone) return;
+    console.log(zone);
+
+    const name = zone.dataset.dropzone;
+    const inputImg = zone.querySelector(`#${name}`);
+    const image_prevw = zone.querySelector(`[data-prevw="${name}"]`);
+    const xmark = zone.querySelector('#xmark');
+
+    if(!inputImg) return;
+
+    if(image_prevw && isImgFilled(image_prevw)) {
+        const dataTransfer = await createDataTransferFromImage(image_prevw, false);
+        if(!dataTransfer) return;
+        inputImg.files = dataTransfer.files;
+        changeDropZone(name, zone);
+    }
+
+    inputImg.addEventListener('change', () => show(inputImg.files[0], name, zone));
+    ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => {
+        e.preventDefault();
+        zone.classList.add('border-hijau', 'bg-hijau/5');
+    }));
+
+    ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => {
+        e.preventDefault();
+        zone.classList.remove('border-hijau', 'bg-hijau');
+    }));
+
+    zone.addEventListener('drop', e => {
+        inputImg.files = e.dataTransfer.files;
+        show(inputImg.files[0], name, zone);
+        checkCreateFields();
+        console.log(inputImg.value);
+
+    })
+
+    zone.addEventListener('dropzone:clear', e => dropImage(image_prevw, name, zone, xmark, e))
+    zone.addEventListener('dropzone:to-origin-img', e => backOriginImage(image_prevw, name, zone, xmark, e));
+})
+
 /**
  * 
  * @param {URL} urlObj
@@ -10,7 +52,7 @@ const getImageNameFormUrl = (urlObj) => urlObj instanceof URL ? urlObj.pathname.
  * @param {HTMLImageElement} image 
  * @returns {boolean}
  */
-const isImgDatasetOrigin = (image) => image.dataset.origin !== '';
+const isImgDatasetOrigin = (image) => image.dataset.origin !== '' && image.dataset.origin !== null && image.dataset.origin !== undefined;
 
 /**
  * @param {HTMLImageElement} img 
@@ -77,13 +119,14 @@ function show(file, zonename, zone) {
     const image = zone.querySelector(`[data-prevw="${zonename}"]`);
     const placeholder = zone.querySelector(`[data-placeholder="${zonename}"]`);
     const xmark = zone.querySelector('#xmark');
-    if(!image || !placeholder || !xmark) return;
 
+    if(!image || !placeholder || !xmark) return;
     image.src = URL.createObjectURL(file);
     image.classList.remove('hidden');
     placeholder.classList.add('hidden');
 
     if(isImgDatasetOrigin(image)) {
+        console.log(image.dataset.origin);
         switchIcon(xmark, "fa-rotate-left")
         xmark.addEventListener('click', async (e) => {
             await backOriginImage(image, zonename, zone, xmark, e);
@@ -135,6 +178,7 @@ function dropImage(image, zonename, zone, xmark, event) {
     event.preventDefault();
 
     if(!isImgFilled(image)) return;
+    console.log('test');
     URL.revokeObjectURL(image.src);
     image.src = '';
     image.classList.add('hidden');
@@ -203,44 +247,3 @@ async function createDataTransferFromImage(image, formorigin = false) {
 
     return dataTransfer;
 }
-
-document.addEventListener('DOMContentLoaded', async function () {
-    const zone = document.querySelector('[data-dropzone]');
-    if(!zone) return;
-
-    const name = zone.dataset.dropzone;
-    const inputImg = zone.querySelector(`#${name}`);
-    const image_prevw = zone.querySelector(`[data-prevw="${name}"]`);
-    const xmark = zone.querySelector('#xmark');
-
-    if(!inputImg) return;
-
-    if(image_prevw && isImgFilled(image_prevw)) {
-        const dataTransfer = await createDataTransferFromImage(image_prevw, false);
-        if(!dataTransfer) return;
-        inputImg.files = dataTransfer.files;
-        changeDropZone(name, zone);
-    }
-
-    inputImg.addEventListener('change', () => show(inputImg.files[0], name, zone));
-    ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => {
-        e.preventDefault();
-        zone.classList.add('border-hijau', 'bg-hijau/5');
-    }));
-
-    ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => {
-        e.preventDefault();
-        zone.classList.remove('border-hijau', 'bg-hijau');
-    }));
-
-    zone.addEventListener('drop', e => {
-        inputImg.files = e.dataTransfer.files;
-        show(inputImg.files[0], name, zone);
-        checkCreateFields();
-        console.log(inputImg.value);
-
-    })
-
-    zone.addEventListener('dropzone:clear', e => dropImage(image_prevw, name, zone, xmark, e))
-    zone.addEventListener('dropzone:to-origin-img', e => backOriginImage(image_prevw, name, zone, xmark, e));
-})

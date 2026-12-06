@@ -5,6 +5,7 @@ namespace App\View\Components\Ui;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Illuminate\View\ComponentAttributeBag;
 
 class image extends Component
 {
@@ -14,10 +15,12 @@ class image extends Component
      * Create a new component instance.
      */
     public function __construct(
-        string $size,
+        string $size = 'md',
         public ?string $src = null,
+        public ComponentAttributeBag|array $imgBag = []
     )
     {
+        $this->imgBag = $this->imgBag instanceof ComponentAttributeBag ?: new ComponentAttributeBag($this->imgBag);
         $this->size = $this->getSize($size);
     }
 

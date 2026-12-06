@@ -15,7 +15,9 @@ class Item extends Component
      */
     public function __construct(
         public ?Model $model = null
-    ) {}
+    ) {
+        // dd($this->model->img);
+    }
 
     /**
      * Get the view / contents that represent the component.

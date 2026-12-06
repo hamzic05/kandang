@@ -1,3 +1,24 @@
+{{--
+    @component textarea
+    @description Komponen textarea
+    
+    @logic 
+    -
+    
+    @props
+    - label (string) = pemberian nama label
+    - name (string) = digunakan pada for(label). id, name(textarea)
+    - value = value/isi dari textarea (nullable)
+
+    @attributes (opsional)
+    -
+
+    @example
+    <x-ui.textarea label="Deskripsi" name="description"></x-ui.textarea>
+    <x-ui.textarea label="Deskripsi" name="description" :value="$value"></x-ui.textarea>
+
+--}}
+
 @props([
     'label' => '',
     'name' => '',

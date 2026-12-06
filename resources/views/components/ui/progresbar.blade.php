@@ -1,20 +1,21 @@
 {{--
     @component progresbar
-    @description Komponen untuk menampilkan ringkasan metrik KPI (nilai + label) dalam satu baris bergaya pill dengan tema warna dinamis dari objek $tone
+    @description Komponen untuk menampilkan progres dalam bentuk bar horizontal
     
     @logic 
-    - app/View/Components/ui/KpiPill.php
+    - app/View/Components/ui/Progresbar.php
     
     @props
-    - value (string|int) = digunakan untuk menampilkan angka/matriks KPI, default 0
-    - label (string) = digunakan untuk menambahkan label di sebelah kanan value, default ''
-    - tone (string) = valuenya digunakan untuk membuat objek Tone(enum), default = 'default'
+    - current (string|int) = digunakan untuk mengambil nilai saat ini
+    - target (string|int) = digunakan untuk mengambil nilai target
+    - tone (string) = tone warna
 
     @attributes (opsional)
     -
 
     @example
-    <x-ui.kpi-pill :value="$feeds->count()" label="item"></x-ui.kpi-pill>
+    <x-ui.progresbar :current="1" :target="5"></x-ui.progresbar>
+    <x-ui.progresbar :current="1"></x-ui.progresbar>
 
 --}}
 

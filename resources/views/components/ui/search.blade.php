@@ -1,12 +1,22 @@
-@props([
-    'name' => 'q',
-    'placeholder' => 'Search...',
-    'action' => null,
-])
+{{--
+    @component search
+    @description Komponen untuk pencarian
+    
+    @logic 
+    - app/View/Components/ui/Search.php
+    
+    @props
+    - name (string) = digunakan untuk menentukan id, name, dan key pada search
+    - placeholder (string) = digunakan untuk menambahkan placeholder pada search
+    - action (string) = digunakan untuk menentukan jalur url pengiriman request GET
 
-@php
-    $action = $action ? $action : url()->current();
-@endphp
+    @attributes (opsional)
+    -
+
+    @example
+    <x-ui.search name="search" placeholder="Cari pakan..." :action="route('admin.feed.index')"/>
+    <x-ui.search placeholder="Cari obat..." :action="route('admin.medicine.index')"/>
+--}}
 
 <form action="{{ $action }}" method="GET">
     @if (request()->filled('category'))
@@ -18,9 +28,7 @@
                 <i class="fa-solid fa-magnifying-glass text-sm"></i>
             </button>
 
-            <input id="{{ $name }}" name="{{ $name }}" value="{{ request($name, '') }}" type="search"
-                placeholder="Cari nama obat"
-                class="flex-1 text-sm text-tinta placeholder-teks-redup focus:outline-none transition-all">
+            <input id="{{ $name }}" name="{{ $name }}" value="{{ request($name, '') }}" type="search" placeholder="{{ $placeholder }}" class="flex-1 text-sm text-tinta placeholder-teks-redup focus:outline-none transition-all">
         </div>
     </div>
 </form>

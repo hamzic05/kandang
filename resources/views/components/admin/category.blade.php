@@ -1,3 +1,22 @@
+{{--
+    @component category
+    @description Komponen untuk membuat category inventory admin
+    
+    @logic 
+    - app/View/Components/Admin/Category.php
+    
+    @props
+    - categories (Collection|SupportCollection) = digunakan untuk membuat category
+    - $tableName (Striing) = Nama tabel
+
+    @attributes (opsional)
+    -
+
+    @example
+    <x-admin.category :categories="$categories" table_name="medicine"></x-admin.category>
+
+--}}
+
 <div class="flex justify-between items-center">
     <nav class="flex flex-wrap gap-2.5">
         @foreach ($categories as $category => $label)

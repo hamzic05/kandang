@@ -16,11 +16,11 @@ class Input extends Component
         public string $label = '',
         public string $type = 'text',
         public string $value = '',
-        public string $end_icon = '',
-        public ?string $current_img = null,
+        public string $endIcon = '',
+        public ?string $currentImg = null
     )
     {
-        //
+        
     }
 
     /**

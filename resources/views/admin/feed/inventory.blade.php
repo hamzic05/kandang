@@ -52,7 +52,8 @@
                         @endforeach
                     </div>
                 </div>
-                <x-globals.confirm_del/>
+
+                <x-globals.confirm icon="fa-trash-can" tone="danger" act_name="Hapus" message="Apakah kamu yakin ingin menghapus"/>
             </form>
         </div>
     </div>

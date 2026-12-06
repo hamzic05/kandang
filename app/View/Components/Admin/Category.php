@@ -15,29 +15,6 @@ class Category extends Component
     public string $activeCategory;
 
     /**
-     * @param array<string, string> $carry
-     * @param string $key
-     * @return array<string, string>
-     */
-    private function categoryMapBuilder(array $carry, string $key): array {
-        $key = strtolower(trim($key));
-        if($key === '') return $carry;
-
-        $carry[$key] = ucwords(str_replace('_', ' ', $key));
-        return $carry;
-    }
-
-    /**
-     * @param array<mixed> $categories
-     * @return array<string, string>
-     */
-    private function categoryMap(array $categories): array {
-        $keys = array_map(fn($cat) => (string) $cat, $categories);
-        $init = ['all' => 'Semua'];
-        return array_reduce($keys, $this->categoryMapBuilder(...), $init);
-    }
-
-    /**
      * Create a new component instance.
      */
     public function __construct(
@@ -58,5 +35,28 @@ class Category extends Component
     public function render(): View|Closure|string
     {
         return view('components.admin.category');
+    }
+
+    /**
+     * @param array<string, string> $carry
+     * @param string $key
+     * @return array<string, string>
+     */
+    private function categoryMapBuilder(array $carry, string $key): array {
+        $key = strtolower(trim($key));
+        if($key === '') return $carry;
+
+        $carry[$key] = ucwords(str_replace('_', ' ', $key));
+        return $carry;
+    }
+
+    /**
+     * @param array<mixed> $categories
+     * @return array<string, string>
+     */
+    private function categoryMap(array $categories): array {
+        $keys = array_map(fn($cat) => (string) $cat, $categories);
+        $init = ['all' => 'Semua'];
+        return array_reduce($keys, $this->categoryMapBuilder(...), $init);
     }
 }

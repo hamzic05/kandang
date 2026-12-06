@@ -24,6 +24,14 @@ enum Tone: string
         };
     }
 
+    public function bgSolid() {
+        return match($this) {
+            $this::Default => 'bg-hijau',
+            $this::Warning => 'bg-kuning',
+            $this::Danger => 'bg-merah',
+        };
+    }
+
     public function border() {
         return match($this) {
             $this::Default => 'border-garis',

@@ -1,3 +1,21 @@
+{{--
+    @component item
+    @description Komponen untuk membuat row item(baris item) pada inventory admin
+    
+    @logic 
+    - app/View/Components/Admin/Item.php
+    
+    @props
+    - model (Model) = objek Model
+
+    @attributes (opsional)
+    -
+
+    @example
+    <x-admin.item :model="$medicine"></x-admin.item>
+
+--}}
+
 <div data-dash="medicine" class="flex justify-between items-center border-b py-5">
     <div class="flex items-center gap-4">
         <input type="checkbox" name="selected_{{ $getModelKey($model) }}s[]" value="{{ $model->id }}"
@@ -5,6 +23,7 @@
 
         <div class="flex items-center gap-1.5">
             @if (!empty($model->image))
+                {{-- {{ dd('test') }} --}}
                 <div class="flex justify-center items-center border border-tinta overflow-hidden rounded-2xl">
                     <x-ui.image size="md" :src="Storage::url($model->image)"></x-ui.image>
                 </div>

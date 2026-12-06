@@ -33,7 +33,7 @@ class Table extends Component
         public ?SupportCollection $rows = null
     )
     {
-        foreach($this->columns as $h) {
+        foreach($this->columns as $h => $k) {
             if(!is_string($h)) throw new InvalidArgumentException('Column must be string!');
         }
 

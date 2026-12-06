@@ -14,9 +14,10 @@ class Stat extends Component
      * Create a new component instance.
      */
     public function __construct(
+        public ?string $icon = null,
         public string|int|float $value = '',
         public ?string $label = null,
-        string $tone = 'default' 
+        string $tone = 'default'
         )
     {
         $this->tone = Tone::from($tone);

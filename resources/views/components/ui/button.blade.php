@@ -2,8 +2,9 @@
     @component Button
     @description Tombol submit standar dengan gaya default hijau
     
-    @logic -   
-    
+    @logic
+    - app/View/Components/ui/Button.php
+  
     @props
     - label (string) = Label tombol, default Button
 
@@ -13,13 +14,9 @@
     @example
     <x-ui.button label="label" />
 --}}
-
-@props([
-    'label' => "Button"
-])
-
+{{-- {{ dd($tone) }} --}}
 <Button {{ $attributes->except('icon')->merge([
-        'class' => "cursor-pointer flex items-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-stone-700 shadow-sm teks-lembut hover:bg-jalur transition-colors"   
+        'class' => "cursor-pointer flex items-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-stone-700 " . ($tone ? $tone->bgSolid() : '') . " shadow-sm teks-lembut " . ($tone ? 'hover:' . $tone->bg() : '') . " transition-colors"   
     ])}}
     >
 

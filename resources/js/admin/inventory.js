@@ -71,14 +71,12 @@ function showModalDelete(modal, deleteCount) {
     modal.classList.remove("hidden");
     modal.classList.add("flex");
 
-    const title = modal.querySelector("#confirm_del_title");
-    const message = modal.querySelector("#confirm_del_message");
-    if(!title || !message) return;
+    const message = modal.querySelector("[data-label]");
+    if(!message) return;
 
-    title.textContent = "Hapus";
     message.textContent = `Yakin ingin menghapus ${deleteCount} item?`;
 
-    const cancleBtn = modal.querySelector("#confirm_cancel_delete");
+    const cancleBtn = modal.querySelector("#cancle");
     if(!cancleBtn) return;
     cancleBtn.addEventListener('click', () => {handleCancle(modal)});
 }
