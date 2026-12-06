@@ -4,8 +4,11 @@
   $isChickenHousesActive = request()->routeIs([
     'admin.houses.*',
     'admin.zones.*',
+   ]);
+  $isChickenActive = request()->routeIs([
     'admin.chickens.*'
   ]);
+
 
   $isHealthActive = request()->routeIs('admin.health.*');
   $isFeedActive = request()->routeIs('admin.feed.*');
@@ -81,14 +84,14 @@
       <span>Manajemen Kelompok Ayam</span>
 
       <span class="arrow block text-2xl transition-transform duration-300
-            {{ $isChickenHousesActive ? 'rotate-90' : '' }}">
+            {{ $isChickenActive ? 'rotate-90' : '' }}">
         ▸
       </span>
     </div>
 
     {{-- Isi Dropdown --}}
     <div id="menu_kelompok_ayam" class="grid px-2 py-[3px] transition-all duration-300 ease-in-out
-        {{ $isChickenHousesActive
+        {{ $isChickenActive
   ? 'grid-rows-[1fr] opacity-100'
   : 'grid-rows-[0fr] opacity-0'
         }}">
