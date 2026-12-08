@@ -98,11 +98,6 @@ class MedicineController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        dd([
-            'all' => $request->all(),
-            'hasFile' => $request->hasFile('image'),
-            'file' => $request->file('image'),
-        ]);
         $medicine = Medicine::findOrFail($id);
 
         $validate = $request->validate([
