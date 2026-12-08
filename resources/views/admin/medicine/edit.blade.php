@@ -19,7 +19,7 @@
         </div>
     @endif
 
-    <form id="edit_form" data-edit action="{{ route('admin.medicine.update', ['medicine' => $medicine->id]) }}" method="POST">
+    <form id="edit_form" data-edit action="{{ route('admin.medicine.update', ['medicine' => $medicine->id]) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -98,8 +98,7 @@
                     <div class="flex-1">
                         <div class="grid grid-cols-2 gap-2.5">
                             <div class="">
-                                <x-ui.input label="Foto obat" name="image" type="file" :current_img="'images/brands/medicine/' . $medicine->img"
-                                    accept="image/*" class="peer sr-only"></x-ui.input>
+                                <x-ui.input label="Foto obat" name="image" type="file" :current_img="$medicine->image" accept="image/*" class="peer sr-only"></x-ui.input>
                             </div>
                         </div>
                     </div>
@@ -110,8 +109,7 @@
                 class="py-[18px] rounded-2xl transition-all duration-300 ease-out transform opacity-0 translate-y-2 pointer-events-none">
                 <div class="flex justify-between">
                     <x-ui.div_button id="cancle_btn" icon="fa-xmark" name="Batalkan perubahan" />
-                    <x-ui.button icon="fa-floppy-disk" label="Simpan perubahan"
-                        class="text-white bg-hijau hover:bg-tinta" />
+                    <x-ui.button icon="fa-floppy-disk" label="Simpan perubahan" tone="default"/>
                 </div>
             </div>
         </div>

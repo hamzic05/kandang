@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if(!inputImg) return;
 
     if(image_prevw && isImgFilled(image_prevw)) {
-        const dataTransfer = await createDataTransferFromImage(image_prevw, false);
+        const dataTransfer = await createDataTransferStorage(image_prevw.dataset.origin);
         if(!dataTransfer) return;
         inputImg.files = dataTransfer.files;
         changeDropZone(name, zone);
@@ -83,6 +83,33 @@ function isValidUrl(url) {
 
 /**
  * 
+ * @param {string} path
+ * @returns {boolean} 
+ */
+async function storageExist (path) {
+    console.log(path);
+    if((typeof path !== 'string' || path.trim() === '') && !(path instanceof URL)) throw new TypeError('[INVALID] Path not meeting requirements!');
+
+    try{
+        const ress = await fetch(path, {method: 'HEAD'});
+        return ress.ok && ress.headers.get('content-type').startsWith('image/');
+    }catch(err) {
+        console.log(err);
+    }
+}
+
+/**
+ * 
+ * @param {string} value 
+ * @returns {boolean}
+ */
+function hasBaseUrl(value) {
+    if(typeof value !== 'string' || value.trim() === '') return false;
+    return URL.canParse(value.trim());
+}
+
+/**
+ * 
  * @param {HTMLDivElement} parent 
  * @param {String} icon 
  */
@@ -116,6 +143,7 @@ function eventImgToOrigin() {
  */
 function show(file, zonename, zone) {
     if(!file || file.type.startsWith('image/*')) return;
+    console.log(file);
     const image = zone.querySelector(`[data-prevw="${zonename}"]`);
     const placeholder = zone.querySelector(`[data-placeholder="${zonename}"]`);
     const xmark = zone.querySelector('#xmark');
@@ -156,8 +184,7 @@ async function backOriginImage(image, zonename, zone, xmark, event) {
 
     if(!isImgDatasetOrigin(image)) return;
     const inputImg = zone.querySelector(`#${zonename}`);
-    const dataTransfer = await createDataTransferFromImage(image, true);
-    
+    const dataTransfer = await createDataTransferStorage(image.dataset.origin);
     inputImg.files = dataTransfer.files;
     inputImg.defaultValue = inputImg.value
     // console.log(inputImg.files);
@@ -221,24 +248,24 @@ function changeDropZone(zonename, zone) {
 }
 
 /**
- * @param {HTMLImageElement} image 
- * @param {boolean} formorigin
+ * @param {string} path
  * @returns {Promise<DataTransfer|null>}
  */
-async function createDataTransferFromImage(image, formorigin = false) {
-    if(!isImgFilled(image)) return;
-    let dataTransfer = null;
-
-    const strUrl = formorigin ? isValidUrl(image.dataset.origin) ? image.dataset.origin : '' : isValidUrl(image.src) ? image.src : '';
-    if(strUrl.trim() === '') return;
-
+async function createDataTransferStorage(path, baseUrl = window.location.origin) {
+    if(typeof path !== 'string' || path.trim() === '') return;
+    let dataTransfer = null
+    ;
+    path = hasBaseUrl(path) ? path : new URL(path, baseUrl);
+    console.log(path);
+    
     try {
-        const response = await fetch(strUrl);
-        console.log(response)
-        if(!response.ok) throw new Error(`Failed to take image\n${response.status}`);
-
+        if(!await storageExist(path)) throw new Error('[NOT FOUND] Image not found in storage!');
+        const response = await fetch(path);
+        if(!response.ok) throw new Error(`[Failed] Failed to take image\n${response.status}`);
+        
         const blob = await response.blob();
-        const file = new File([blob], getImageNameFormUrl(new URL(strUrl)), {type: (await blob).type});
+        const file = new File([blob], getImageNameFormUrl(new URL(path)), {type: (await blob).type});
+
         dataTransfer = new DataTransfer();
         dataTransfer.items.add(file);
     } catch (err) {

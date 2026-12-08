@@ -16,13 +16,8 @@
     <x-ui.div_button icon="fa" icon_id="ic_id" name="Button" text_id="t_id"/>
 --}}
 
-@props([
-    'icon' => '',
-    'name' => 'button'
-])
-
 <div {{ $attributes->except('icon_id', 'text_id')->merge([
-        'class' => "cursor-pointer flex items-center justify-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-stone-700 shadow-sm teks-lembut hover:bg-jalur transition-colors"
+        'class' => "cursor-pointer flex items-center justify-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium  shadow-sm teks-lembut transition-colors " . ($tone ? $tone->schemeSolid() : App\View\Enums\Tone::from('white')->schemeSolid())
     ])}}
     >
 

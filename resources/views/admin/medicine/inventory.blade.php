@@ -29,11 +29,10 @@
                     </div>
 
                     <div id="dc_container" class="flex gap-3.5">
-                        <x-ui.div_button id="delete_btn" icon="fa-trash-can" name="Hapus"
-                            class="whitespace-nowrap bg-red-700 hover:bg-red-800 text-white transition-all duration-100 ease-out transform opacity-0 pointer-events-none" />
+                        <x-ui.div_button id="delete_btn" icon="fa-trash-can" name="Hapus" tone="danger"
+                            class="whitespace-nowrap text-white transition-all duration-100 ease-out transform opacity-0 pointer-events-none" />
 
-                        <x-ui.div_button id="toggle_mode" icon="fa-list-check" icon_id="icon_mode" text_id="text_mode"
-                            name="Pilih item" class="whitespace-nowrap bg-hijau text-white hover:bg-tinta" />
+                        <x-ui.div_button id="toggle_mode" icon="fa-list-check" icon_id="icon_mode" text_id="text_mode" tone="default" name="Pilih item" class="whitespace-nowrap text-white" />
                     </div>
                 </div>
 

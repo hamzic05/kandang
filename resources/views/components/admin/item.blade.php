@@ -21,7 +21,7 @@
         <input type="checkbox" name="selected_{{ $getModelKey($model) }}s[]" value="{{ $model->id }}"
             class="item_checkbox hidden w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer">
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-3">
             @if (!empty($model->image))
                 {{-- {{ dd('test') }} --}}
                 <div class="flex justify-center items-center border border-tinta overflow-hidden rounded-2xl">

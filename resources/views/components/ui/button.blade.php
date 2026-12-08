@@ -16,7 +16,7 @@
 --}}
 {{-- {{ dd($tone) }} --}}
 <Button {{ $attributes->except('icon')->merge([
-        'class' => "cursor-pointer flex items-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-stone-700 " . ($tone ? $tone->bgSolid() : '') . " shadow-sm teks-lembut " . ($tone ? 'hover:' . $tone->bg() : '') . " transition-colors"   
+        'class' => "cursor-pointer flex items-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium transition-colors shadow-sm teks-lembut " . ($tone ? $tone->schemeSolid() : App\View\Enums\Tone::from('white')->schemeSolid())   
     ])}}
     >
 

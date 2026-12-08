@@ -23,8 +23,8 @@
         <i class="fa-solid fa-xmark"></i>
     </div>
 
-    <x-ui.image :size="'md'" :src="$src" 
-    :imgBag="['data-prevw' => $name, 'data-origin' => $src ? asset($src) : null, 'class' => 'scale-105']" class="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></x-ui.image>
+    <x-ui.image :size="'md'" :src="$src ? Storage::url($src) : null" 
+    :imgBag="['data-prevw' => $name, 'data-origin' => $src ? Storage::url($src) : null, 'class' => 'scale-105']" class="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></x-ui.image>
 
     <x-ui.stat data-placeholder="{{ $name }}" :icon="'fa-cloud-arrow-up'" :label="' Klik atau seret foto kesini'" class="{{ $src ? 'hidden' : 'flex'}} flex-col justify-center items-center text-sm text-teks-redup"></x-ui.stat>
 

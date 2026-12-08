@@ -74,8 +74,8 @@
 
             <div id="act_btn_container" class="py-[18px] rounded-2xl transition-all duration-300 ease-out transform opacity-0 translate-y-2 pointer-events-none">
                 <div class="flex justify-between">
-                    <x-ui.div_button id="cancle_btn" icon="fa-xmark" name="Reset" class="bg-white"/>
-                    <x-ui.button icon="fa-floppy-disk" label="Simpan pakan" class="bg-hijau hover:bg-tinta text-white"/>
+                    <x-ui.div_button id="cancle_btn" icon="fa-xmark" name="Reset"/>
+                    <x-ui.button icon="fa-floppy-disk" label="Simpan pakan" tone="default"/>
                 </div>
             </div>
         </div>

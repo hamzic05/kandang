@@ -17,19 +17,11 @@
     @example
     <x-ui.a_button route="route_name" :params="param" icon="fa" name="label" />
 --}}
-
-@props([
-    'route' => '#',
-    'params' => [],
-    'icon' => '',
-    'name' => ''
-])
-
-<a href="{{ $route === '#' ? $route : route($route, $params) }}"
+{{-- {{ dd($attributes->getAttributes()) }} --}}
+<a href="{{ $route !== '#' ? route($route, $params) : $route}}"
     {{ $attributes->except('src')->merge([
-        'class' => "flex items-center justify-center rounded-[10px] px-3 py-[11px] text-[15px] font-medium text-stone-700 shadow-sm teks-lembut hover:bg-jalur transition-colors"
-    ])}}
-    >
+        'class' => "flex items-center justify-center rounded-[10px] px-3 py-[11px] text-[15px] font-medium shadow-sm teks-lembut transition-colors " . ($tone ? $tone->schemeSolid() : App\View\Enums\Tone::from('white')->schemeSolid())
+    ])}}>
 
     @if ($icon !== '')
         <i class="fa-solid {{ $icon }} text-xs"></i>

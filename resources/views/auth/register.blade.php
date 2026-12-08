@@ -23,8 +23,7 @@
                             data-required></x-ui.textarea>
                     </div>
 
-                    <x-ui.button name="btn_submit" value="register" type="submit" label="Registrasi"
-                        class="w-full justify-center bg-hijau hover:bg-tinta text-white" />
+                    <x-ui.button name="btn_submit" value="register" type="submit" label="Registrasi" tone="default" class="w-full justify-center"/>
 
                     <div class="divider">
                         <div class="flex items-center gap-1">
@@ -34,8 +33,7 @@
                         </div>
                     </div>
 
-                    <x-ui.a_button route="register.google" src="images/brands/google.svg.svg" name="Lanjut dengan Google"
-                        class="gap-2 bg-hijau hover:bg-tinta text-white" />
+                    <x-ui.a_button route="register.google" src="images/brands/google.svg.svg" name="Lanjut dengan Google" tone="default" class="gap-2"/>
                 </form>
             </div>
         </div>

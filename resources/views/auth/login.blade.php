@@ -22,7 +22,7 @@
                         <a href="#" class="font-semibold text-xs text-secondary hover:underline">Lupa kata sandi?</a>
                     </div>
 
-                    <x-ui.button name="btn_submit" value="login" type="submit" label="Login" class="w-full justify-center bg-hijau hover:bg-tinta text-white"/>
+                    <x-ui.button name="btn_submit" value="login" type="submit" label="Login" tone="default" class="w-full justify-center"/>
                 </form>
             </div>
 
@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <x-ui.a_button route="register.google" src="images/brands/google.svg.svg" name="Lanjut dengan Google" class="gap-2 bg-hijau hover:bg-tinta text-white"/>
+            <x-ui.a_button route="register.google" src="images/brands/google.svg.svg" name="Lanjut dengan Google" tone="default" class="gap-2"/>
         </div>
     </div>
 @endsection

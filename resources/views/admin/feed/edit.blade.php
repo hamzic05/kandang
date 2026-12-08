@@ -10,7 +10,7 @@
     <x-partials.admin.header header="Perbarui informasi pakan pada inventaris kandang" title="Edit pakan"/>
     <x-partials.admin.breadcrumb />
     
-    <form id="edit_form" data-edit action="" method="POST">
+    <form id="edit_form" data-edit action="" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -82,7 +82,7 @@
             <div id="act_btn_container" class="py-[18px] rounded-2xl transition-all duration-300 ease-out transform opacity-0 translate-y-2 pointer-events-none">
                 <div class="flex justify-between">
                     <x-ui.div_button id="cancle_btn" icon="fa-xmark" name="Batalkan perubahan"/>
-                    <x-ui.button icon="fa-floppy-disk" label="Simpan perubahan" class="text-white bg-hijau hover:bg-tinta"/>
+                    <x-ui.button icon="fa-floppy-disk" label="Simpan perubahan" tone="default"/>
                 </div>
             </div>
         </div>

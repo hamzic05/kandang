@@ -7,6 +7,7 @@ enum Tone: string
     case Default = 'default';
     case Warning = 'warning';
     case Danger = 'danger';
+    case White = 'white';
 
     public function text() {
         return match($this) {
@@ -21,6 +22,14 @@ enum Tone: string
             $this::Default => 'bg-hijau-muda',
             $this::Warning => 'bg-kuning-muda',
             $this::Danger => 'bg-merah-muda',
+        };
+    }
+
+    public function bgHover() {
+        return match($this) {
+            $this::Default => 'hover:bg-hijau',
+            $this::Warning => 'hover:bg-kuning-tua',
+            $this::Danger => 'hover:bg-merah-tua',
         };
     }
 
@@ -45,6 +54,24 @@ enum Tone: string
             $this::Default => 'var(--color-hijau)',
             $this::Warning => 'var(--color-kuning-batang)',
             $this::Danger => 'var(--color-merah-tua)',
+        };
+    }
+
+    public function scheme(): string {
+        return match($this) {
+            $this::Default => 'text-hijau bg-hijau-muda hover:bg-hijau-muda-hover',
+            $this::Warning => 'text-kuning bg-kuning-muda hover:bg-kuning-muda-hover',
+            $this::Danger => 'text-merah bg-merah-muda hover:bg-hijau-merah-hover',
+            $this::White => 'text-black bg-white hover:bg-stone-100'
+        };
+    }
+
+    public function schemeSolid(): string {
+        return match($this) {
+            $this::Default => 'text-white bg-hijau hover:bg-hijau-tua',
+            $this::Warning => 'text-white bg-kuning hover:bg-kuning-tua',
+            $this::Danger => 'text-white bg-merah hover:bg-merah-tua',
+            $this::White => 'text-black bg-white hover:bg-stone-100'
         };
     }
 }

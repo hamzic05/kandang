@@ -26,7 +26,7 @@
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <x-admin.cardv2 title="Riwayat pemberian obat" icon="fa-calendar-day" class="row-span-2">
             <x-slot:meta>
-                <x-ui.a_button icon="fa-arrow-right" class="gap-2 rounded-full bg-hijau text-white hover:bg-tinta"/>
+                <x-ui.a_button icon="fa-arrow-right" tone="default" class="gap-2 rounded-full"/>
             </x-slot:meta>
     
             <x-ui.table :columns="['Waktu' => 'created_at', 'Nama obat' => 'medicine_name', 'Jumlah' => 'quantity']" :rows="$medicine_history"/>

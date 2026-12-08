@@ -34,16 +34,20 @@ input[aria-invalid="true"] {
   /* Hijau: baik */
   --color-hijau: #2f5d3a;
   --color-hijau-muda: #e6efe3;
+  --color-hijau-muda-hover: #d6e5d1;
+  --color-hijau-tua: #24492d;
 
   /* Kuning: pantau */
   --color-kuning: #9a6a12;
   --color-kuning-batang: #e8a33d;
   --color-kuning-muda: #fdf1dc;
+  --color-kuning-muda-hover: #f5e4b3;
   --color-kuning-tua: #6e4a08;
 
   /* Merah: cek dan kritis */
   --color-merah: #b3392f;
   --color-merah-muda: #fbe9e6;
+  --color-merah-muda-hover: #f0cbc6;
   --color-merah-tua: #8f2a21;
 
   --radius-kartu: 14px;

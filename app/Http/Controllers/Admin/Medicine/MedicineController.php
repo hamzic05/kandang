@@ -98,6 +98,11 @@ class MedicineController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        dd([
+            'all' => $request->all(),
+            'hasFile' => $request->hasFile('image'),
+            'file' => $request->file('image'),
+        ]);
         $medicine = Medicine::findOrFail($id);
 
         $validate = $request->validate([
@@ -113,11 +118,11 @@ class MedicineController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            if ($medicine->image && Storage::disk('public')->exists($medicine->img)) {
-                Storage::disk('public')->delete($medicine->img);
+            if ($medicine->image && Storage::disk('public')->exists($medicine->image)) {
+                Storage::disk('public')->delete($medicine->image);
             }
 
-            $validated['image'] = $request->file('image')->store('medicine', 'public');
+            $validate['image'] = $request->file('image')->store('medicine', 'public');
         }
 
         $medicine->update($validate);

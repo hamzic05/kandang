@@ -34,8 +34,7 @@
 
         <div class="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 mt-7">
             <x-ui.a_button route="admin.medicine.index" icon="fa-arrow-left" name="Kembali" class="gap-2" />
-            <x-ui.a_button route="admin.medicine.edit" :params="$medicine->id" icon="fa-pen-to-square" name="Edit obat"
-                class="gap-2 text-white bg-hijau border border-tinta hover:bg-tinta hover:border-stone-400" />
+            <x-ui.a_button route="admin.medicine.edit" :params="$medicine->id" icon="fa-pen-to-square" name="Edit obat" tone="default" class="gap-2 text-white" />
         </div>
     </x-admin.cardv2>
 @endsection
