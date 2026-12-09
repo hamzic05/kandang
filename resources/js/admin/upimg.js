@@ -8,14 +8,14 @@ document.addEventListener('DOMContentLoaded', async function () {
     const image_prevw = zone.querySelector(`[data-prevw="${name}"]`);
     const xmark = zone.querySelector('#xmark');
 
-    if(!inputImg) return;
-
-    if(image_prevw && isImgFilled(image_prevw)) {
-        const dataTransfer = await createDataTransferStorage(image_prevw.dataset.origin);
-        if(!dataTransfer) return;
-        inputImg.files = dataTransfer.files;
-        changeDropZone(name, zone);
-    }
+    if(!inputImg || !image_prevw || !xmark) return;
+    if(isImgFilled(image_prevw)) changeDropZone(name, zone);
+    // if(image_prevw && isImgFilled(image_prevw)) {
+    //     const dataTransfer = await createDataTransferStorage(image_prevw.dataset.origin);
+    //     if(!dataTransfer) return;
+    //     inputImg.files = dataTransfer.files;
+    //     changeDropZone(name, zone);
+    // }
 
     inputImg.addEventListener('change', () => show(inputImg.files[0], name, zone));
     ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => {
