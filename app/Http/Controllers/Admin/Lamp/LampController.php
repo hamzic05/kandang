@@ -12,7 +12,7 @@ class LampController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.lamp.lamp');
     }
 
     /**

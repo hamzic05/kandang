@@ -1,0 +1,1 @@
+<a href="{{ $route }}" class="dropdownn_menu block rounded-md px-3 py-2 transition-colors {{ $isActive ? $tone->solid() : $tone->hoverSolid() }}">{{ $name }}</a>

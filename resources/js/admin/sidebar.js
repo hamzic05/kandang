@@ -1,5 +1,4 @@
 import { dropdownToggle } from '../component/dropdown';
-import { activateNavlink } from '../component/nav_activator';
 
 document.addEventListener('DOMContentLoaded', function () {  
     const sideBar = document.getElementById("sidebar");

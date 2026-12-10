@@ -43,9 +43,9 @@ enum Tone: string
 
     public function border() {
         return match($this) {
-            $this::Default => 'border-garis',
-            $this::Warning => 'border-kuning-batang',
-            $this::Danger => 'border-merah-tua',
+            $this::Default => 'border border-hijau',
+            $this::Warning => 'border border-kuning-batang',
+            $this::Danger => 'border border-merah-tua',
         };
     }
 
@@ -72,6 +72,30 @@ enum Tone: string
             $this::Warning => 'text-white bg-kuning hover:bg-kuning-tua',
             $this::Danger => 'text-white bg-merah hover:bg-merah-tua',
             $this::White => 'text-black bg-white hover:bg-stone-100'
+        };
+    }
+
+    public function hoverSoft() {
+        return match($this) {
+            $this::Default => 'hover:bg-hijau-muda hover:text-hijau',
+            $this::Warning => 'hover:bg-kuning-muda hover:text-kuning',
+            $this::Danger => 'hover:bg-merah-muda hover:text-merah'
+        };
+    }
+
+    public function hoverSolid() {
+        return match($this) {
+            $this::Default => 'hover:bg-hijau hover:text-white',
+            $this::Warning => 'hover:bg-kuning hover:text-white',
+            $this::Danger => 'hover:bg-merah hover:text-white'
+        };
+    }
+
+    public function solid(): string {
+        return match($this) {
+            $this::Default => 'bg-hijau text-white',
+            $this::Warning => 'bg-kuning text-white',
+            $this::Danger => 'bg-merah text-white',
         };
     }
 }

@@ -9,7 +9,6 @@
     'admin.chickens.*'
   ]);
 
-
   $isHealthActive = request()->routeIs('admin.health.*');
   $isFeedActive = request()->routeIs('admin.feed.*');
   $isMedicineActive = request()->routeIs('admin.medicine.*');
@@ -18,7 +17,11 @@
   $isChickenMenuActive = request()->routeIs('admin.chickens.*');
   $isZoneActive = request()->routeIs('admin.zones.*');
 
+  $isLampActive = request()->routeIs('admin.lamp.*');
+
   $isFeedAndMedicineActive = $isFeedActive || $isMedicineActive;
+  $isIotActive = $isLampActive;
+
 @endphp
 
 <aside id="sidebar"
@@ -28,114 +31,27 @@
     <span class="font-display text-[19px] font-bold">Kandang Harian</span>
   </a>
 
-  <a href="{{ route('admin.dashboard.index') }}" @if ($isDashboardActive) aria-current="page" @endif
-    class="sidebar_menu block rounded-[10px] px-3.5 py-[11px] text-[15px] font-semibold text-teks-lembut aria-[current=page]:bg-hijau-muda aria-[current=page]:text-tinta transition-colors hover:bg-jalur"
-    data-target="menu_dashboard" data-dropdown-trigger>
-    Dashboard
-  </a>
+  <x-ui.nav-item :route="route('admin.dashboard.index')" :is_active="$isDashboardActive" name="Dashboard"></x-ui.nav-item>
+  <x-ui.nav-item :route="'#'" :is_active="$isHealthActive" name="Kesehatan"></x-ui.nav-item>
 
-  <a href="#" @if ($isHealthActive) aria-current="page" @endif
-    class="sidebar_menu block rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-teks-lembut transition-colors hover:bg-jalur aria-[current=page]:bg-hijau-muda aria-[current=page]:text-tinta">Kesehatan</a>
-  
-    {{-- Manajemen Kandang Ayam --}}
-  <div class="sidebar_menu rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-teks-lembut">
+  <x-ui.nav-group name="Manajemen Kandang Ayam" :is_active="$isChickenHousesActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+    <x-ui.nav-item :route="route('admin.houses.index')" :is_active="$isHouseActive" name="Kandang Ayam"></x-ui.nav-item>
+    <x-ui.nav-item :route="route('admin.zones.index')" :is_active="$isZoneActive" name="Zone Kandang"></x-ui.nav-item>
+  </x-ui.nav-group>
 
-    {{-- Header Dropdown --}}
-    <div class="flex justify-between items-center cursor-pointer" data-target="menu_ayam_kamar" data-dropdown-trigger>
-      <span>Manajemen Kandang Ayam</span>
+  <x-ui.nav-group name="Manajemen Kelompok Ayam" :is_active="$isChickenActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+    <x-ui.nav-item :route="route('admin.chickens.index')" :is_active="$isChickenMenuActive" name="Kelompok Ayam"></x-ui.nav-item>
+    <x-ui.nav-item :route="route('admin.zones.index')" :is_active="$isZoneActive" name="Data Ayam"></x-ui.nav-item>
+  </x-ui.nav-group>
 
-      <span class="arrow block text-2xl transition-transform duration-300
-            {{ $isChickenHousesActive ? 'rotate-90' : '' }}">
-        ▸
-      </span>
-    </div>
+  <x-ui.nav-group name="Pakan dan Obat" :is_active="$isFeedAndMedicineActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+    <x-ui.nav-item :route="route('admin.feed.index')" :is_active="$isFeedActive" name="Pakan"></x-ui.nav-item>
+    <x-ui.nav-item :route="route('admin.medicine.index')" :is_active="$isMedicineActive" name="Obat"></x-ui.nav-item>
+  </x-ui.nav-group>
 
-    {{-- Isi Dropdown --}}
-    <div id="menu_ayam_kamar" class="grid px-2 py-[3px] transition-all duration-300 ease-in-out
-        {{ $isChickenHousesActive
-  ? 'grid-rows-[1fr] opacity-100'
-  : 'grid-rows-[0fr] opacity-0'
-        }}">
-
-      <div class="flex flex-col gap-1.5 overflow-hidden">
-        <a href="{{ route('admin.houses.index') }}" class="dropdown_menu block rounded-md px-3 py-2 transition-colors
-                {{ $isHouseActive
-  ? 'bg-hijau-muda text-tinta font-semibold'
-  : 'text-teks-lembut hover:bg-jalur'
-                }}">
-          Kandang Ayam
-        </a>
-        <a href="{{ route('admin.zones.index') }}" class="dropdown_menu block rounded-md px-3 py-2 transition-colors
-                {{ $isZoneActive
-  ? 'bg-hijau-muda text-tinta font-semibold'
-  : 'text-teks-lembut hover:bg-jalur'
-                }}">
-          Zone Kandang
-        </a>
-      </div>
-    </div>
-  </div>
-
-  {{-- Manajemen Kelompok dan Daftar Ayam --}}
-  <div class="sidebar_menu rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-teks-lembut">
-
-    {{-- Header Dropdown --}}
-    <div class="flex justify-between items-center cursor-pointer" data-target="menu_kelompok_ayam" data-dropdown-trigger>
-      <span>Manajemen Kelompok Ayam</span>
-
-      <span class="arrow block text-2xl transition-transform duration-300
-            {{ $isChickenActive ? 'rotate-90' : '' }}">
-        ▸
-      </span>
-    </div>
-
-    {{-- Isi Dropdown --}}
-    <div id="menu_kelompok_ayam" class="grid px-2 py-[3px] transition-all duration-300 ease-in-out
-        {{ $isChickenActive
-  ? 'grid-rows-[1fr] opacity-100'
-  : 'grid-rows-[0fr] opacity-0'
-        }}">
-
-      <div class="flex flex-col gap-1.5 overflow-hidden">
-        <a href="{{ route('admin.chickens.index') }}" class="dropdown_menu block rounded-md px-3 py-2 transition-colors
-                {{ $isChickenMenuActive
-  ? 'bg-hijau-muda text-tinta font-semibold'
-  : 'text-teks-lembut hover:bg-jalur'
-                }}">
-          Kelompok Ayam
-        </a>
-        <a href="{{ route('admin.zones.index') }}" class="dropdown_menu block rounded-md px-3 py-2 transition-colors
-                {{ $isZoneActive
-  ? 'bg-hijau-muda text-tinta font-semibold'
-  : 'text-teks-lembut hover:bg-jalur'
-                }}">
-          Data Ayam
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div
-    class="sidebar_menu rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-teks-lembut transition-colors hover:bg-jalur cursor-pointer aria-[current=page]:bg-hijau-muda aria-[current=page]:text-tinta"
-    @if ($isFeedAndMedicineActive) aria-current="page" @endif data-target="menu_pakan_obat" data-dropdown-parent
-    data-dropdown-trigger>
-    <div class="flex justify-between items-center">
-      <span class="block">Pakan dan Obat</span>
-      <span class="arrow block dropdown_btn text-2xl transition-transform duration-300">▸</span>
-    </div>
-
-    <div id="menu_pakan_obat"
-      class="grid grid-rows-[0fr] px-2 py-[3px] opacity-0 transition-all duration-300 ease-in-out">
-      <div class="flex flex-col gap-1.5 overflow-hidden">
-        <a href="{{ route('admin.feed.index') }}" class="dropdownn_menu block">Pakan</a>
-        <a href="{{ route('admin.medicine.index') }}" class="dropdown_menu block">Obat</a>
-      </div>
-    </div>
-  </div>
-
-  <a href="#" @if ($isIotControllActive) aria-current="page" @endif
-    class="sidebar_menu block rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium text-teks-lembut transition-colors hover:bg-jalur aria-[current=page]:bg-hijau-muda aria-[current=page]:text-tinta">Kontrol
-    IoT</a>
+  <x-ui.nav-group name="Kontrol IOT" :is_active="$isIotActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+    <x-ui.nav-item :route="route('admin.lamp.index')" :is_active="$isLampActive" name="Lampu"></x-ui.nav-item>
+  </x-ui.nav-group>
 
   <div class="mt-auto hidden border-t border-garis pt-5 md:block">
     {{-- Informasi Administrator --}}

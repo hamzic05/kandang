@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Chickens\ChickenController;
 use App\Http\Controllers\Admin\Feed\FeedController;
 use App\Http\Controllers\Admin\Zone\ZoneChickenController;
 use App\Http\Controllers\Admin\Houses\HouseController;
+use App\Http\Controllers\Admin\Lamp\LampController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\Medicine\MedicineController;
 use App\Http\Controllers\Admin\RegisterController;
@@ -71,4 +72,7 @@ Route::prefix('admin')
 
         //medicine
         Route::resource('medicine', MedicineController::class);
+
+        //Lamp
+        Route::resource('lamp', LampController::class);
     });

@@ -118,6 +118,13 @@ class Breadcrumb extends Component
                 ['title' => 'Pakan dan Obat', 'url' => null],
                 ['title' => 'Vitamin', 'url' => null],
             ],
+
+            // IOT Controll
+            // 1. Lamp
+            'admin.lamp.index' => [
+                ['title' => 'Kontrol IOT', 'url' => null],
+                ['title' => 'Lampu', 'url' => null],
+            ],
         ];
 
         $this->breadcrumbs = [];
