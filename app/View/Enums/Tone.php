@@ -43,7 +43,7 @@ enum Tone: string
 
     public function border() {
         return match($this) {
-            $this::Default => 'border border-hijau',
+            $this::Default => 'border border-garis',
             $this::Warning => 'border border-kuning-batang',
             $this::Danger => 'border border-merah-tua',
         };
