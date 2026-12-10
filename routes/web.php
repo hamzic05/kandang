@@ -70,8 +70,5 @@ Route::prefix('admin')
         Route::resource('feed', FeedController::class);
 
         //medicine
-        Route::get('medicine/inventory', [MedicineController::class, 'inventory'])
-            ->name('medicine.inventory');
-
         Route::resource('medicine', MedicineController::class);
     });
