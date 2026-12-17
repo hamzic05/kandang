@@ -154,9 +154,9 @@ class MedicineController extends Controller
             if ($medicine->image && Storage::disk('public')->exists($medicine->image)) {
                 Storage::disk('public')->delete($medicine->image);
             }
+            $medicine->delete();
         }
 
-        $medicine->delete();
 
         return redirect()->route('admin.medicine.index');
     }

@@ -81,6 +81,7 @@ Route::prefix('admin')
         Route::resource('feed', FeedController::class);
 
         //medicine
+        Route::delete('medicine/bulk-destroy', [MedicineController::class, 'bulkDestroy'])->name('medicine.bulk-destroy');
         Route::resource('medicine', MedicineController::class);
 
         //Lamp

@@ -11,7 +11,7 @@
         <x-ui.search name="q" placeholder="Cari obat..." :action="route('admin.medicine.index')" />
 
         <div class="p-[18px] border border-hijau rounded-2xl">
-            <form id="inventory_form" class="" action="" method="POST">
+            <form id="inventory_form" class="" action="{{ route('admin.medicine.bulk-destroy') }}" method="POST">
                 @csrf
                 @method('DELETE')
                 <div class="flex justify-between mb-5">
@@ -32,7 +32,8 @@
                         <x-ui.div_button id="delete_btn" icon="fa-trash-can" name="Hapus" tone="danger"
                             class="whitespace-nowrap text-white transition-all duration-100 ease-out transform opacity-0 pointer-events-none" />
 
-                        <x-ui.div_button id="toggle_mode" icon="fa-list-check" icon_id="icon_mode" text_id="text_mode" tone="default" name="Pilih item" class="whitespace-nowrap text-white" />
+                        <x-ui.div_button id="toggle_mode" icon="fa-list-check" icon_id="icon_mode" text_id="text_mode"
+                            tone="default" name="Pilih item" class="whitespace-nowrap text-white" />
                     </div>
                 </div>
 
@@ -43,8 +44,9 @@
                         @endforeach
                     </div>
                 </div>
-                
-                <x-globals.confirm icon="fa-trash-can" tone="danger" act_name="Hapus" message="Apakah kamu yakin ingin menghapus"/>
+
+                <x-globals.confirm icon="fa-trash-can" tone="danger" act_name="Hapus"
+                    message="Apakah kamu yakin ingin menghapus" />
             </form>
         </div>
     </div>

@@ -18,7 +18,7 @@
 
 <div data-dash="medicine" class="flex justify-between items-center border-b py-5">
     <div class="flex items-center gap-4">
-        <input type="checkbox" name="selected_{{ $getModelKey($model) }}s[]" value="{{ $model->id }}"
+        <input type="checkbox" name="ids[]" value="{{ $model->id }}"
             class="item_checkbox hidden w-4 h-4 text-emerald-600 bg-white border-stone-300 rounded focus:ring-emerald-500 cursor-pointer">
 
         <div class="flex items-center gap-3">
