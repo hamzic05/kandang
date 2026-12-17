@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\Chickens\ChickenController;
 use App\Http\Controllers\Admin\Feed\FeedController;
+use App\Http\Controllers\Admin\ForgotPasswordController;
 use App\Http\Controllers\Admin\Zone\ZoneChickenController;
 use App\Http\Controllers\Admin\Houses\HouseController;
 use App\Http\Controllers\Admin\Lamp\LampController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\Medicine\MedicineController;
 use App\Http\Controllers\Admin\RegisterController;
 use App\Http\Controllers\Admin\RegisteredGoogleController;
+use App\Http\Controllers\Admin\ResetPasswordController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,6 +32,14 @@ Route::middleware('guest')->group(function () {
         'index' => 'login',
         'store' => 'login.store'
     ]);
+
+    // Route reset password
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])->name('forgot.index');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])->name('forgot.store');
+    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])
+        ->name('password.reset');
+    Route::post('/reset-password', [ResetPasswordController::class, 'store'])
+        ->name('password.update');
 });
 
 Route::get('/register/google/callback', [RegisteredGoogleController::class, 'callback'])->name('register.google.callback');

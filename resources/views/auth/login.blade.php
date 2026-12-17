@@ -3,14 +3,15 @@
 @section('right_panel')
     <div class="bg-white w-[23.5rem] rounded-2xl shadow-sm py-[2rem] px-[2rem] h-fit">
         <div class="flex flex-col justify-between">
-            <x-auth.form_header heading="Login" subheading="Pengguna baru?" route="register" route_label="Buat akun baru"/>
+            <x-auth.form_header heading="Login" subheading="Pengguna baru?" route="register" route_label="Buat akun baru" />
 
             <div class="mt-3">
                 <form id="form_container" action="{{ route('login.store') }}" method="POST">
                     @csrf
                     <div class="field_container">
                         <x-ui.input label="Nama Pengguna" name="name" autocomplete="name" data-required></x-ui.input>
-                        <x-ui.input label="Kata sandi" name="password" type="password" :end_icon="'fa-eye-slash'" autocomplete="current-password" data-required></x-ui.input>
+                        <x-ui.input label="Kata sandi" name="password" type="password" :end_icon="'fa-eye-slash'"
+                            autocomplete="current-password" data-required></x-ui.input>
                     </div>
 
                     <div class="flex justify-between mb-3.5">
@@ -19,10 +20,12 @@
                             Ingat saya
                         </label>
 
-                        <a href="#" class="font-semibold text-xs text-secondary hover:underline">Lupa kata sandi?</a>
+                        <a href="{{ route('forgot.index') }}"
+                            class="font-semibold text-xs text-secondary hover:underline">Lupa kata sandi?</a>
                     </div>
 
-                    <x-ui.button name="btn_submit" value="login" type="submit" label="Login" tone="default" class="w-full justify-center"/>
+                    <x-ui.button name="btn_submit" value="login" type="submit" label="Login" tone="default"
+                        class="w-full justify-center" />
                 </form>
             </div>
 
@@ -34,7 +37,8 @@
                 </div>
             </div>
 
-            <x-ui.a_button route="register.google" src="images/brands/google.svg.svg" name="Lanjut dengan Google" tone="default" class="gap-2"/>
+            <x-ui.a_button route="register.google" src="images/brands/google.svg.svg" name="Lanjut dengan Google"
+                tone="default" class="gap-2" />
         </div>
     </div>
 @endsection
