@@ -1,12 +1,3 @@
-@php
-    use App\Models\Feed;
-
-    $feed = Feed::make(['id' => 1, 'code' => 'FD-STR-01', 'name' => 'Starter Crumble A', 'brand' => 'AgroFeed', 'type' => 'starter', 'protein_percent' => 21.50, 'stock_unit' => '10 kg', 'img' => 'grower-b.jpg', 'description' => 'Pakan fase awal untuk anak unggas dengan kadar protein tinggi.', 'is_active' => true]);
-    $data = $feed->only(['code', 'name', 'brand', 'type', 'protein_percent', 'stock_unit', 'description']);
-
-    // dd($feed);
-@endphp
-
 @extends('admin.index')
 
 @section('content')
@@ -16,7 +7,14 @@
     <x-admin.cardv2 :title="$feed->name" icon="fa-wheat-awn">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-3">
             <div class="flex justify-center items-center border border-tinta overflow-hidden rounded-2xl">
-                <x-ui.image :src="asset('images/brands/feed/' . $feed->img)" size="lg"></x-ui.image>
+                @if (!empty($feed->image))
+                    <x-ui.image :src="Storage::url($feed->image)" size="lg"></x-ui.image>
+                @else
+                    <div class="flex flex-col items-center justify-center py-12 text-stone-400">
+                        <i class="fa-solid fa-image text-5xl mb-2"></i>
+                        <span class="text-sm">Belum ada foto</span>
+                    </div>
+                @endif
             </div>
 
             <div class="">
@@ -24,7 +22,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
                     @foreach ($data as $col => $value)
                         @if ($col === 'description')
-                            <x-ui.info_row :label="$col" :text="$value" class="sm:col-span-2" style="font-weight: 400"/>
+                            <x-ui.info_row :label="$col" :text="$value ?: '-'" class="sm:col-span-2" style="font-weight: 400"/>
                         @else
                             <x-ui.info_row :label="$col" :text="$value"/>
                         @endif

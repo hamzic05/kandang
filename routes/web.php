@@ -78,10 +78,15 @@ Route::prefix('admin')
         Route::resource('chickens', ChickenController::class);
 
         //feed
+        Route::delete('feed/bulk-destroy', [FeedController::class, 'bulkDestroy'])->name('feed.bulkDestroy');
         Route::resource('feed', FeedController::class);
 
         //medicine
+<<<<<<< Updated upstream
         Route::delete('medicine/bulk-destroy', [MedicineController::class, 'bulkDestroy'])->name('medicine.bulk-destroy');
+=======
+        Route::delete('medicine/bulk-destroy', [MedicineController::class, 'bulkDestroy'])->name('medicine.bulkDestroy');
+>>>>>>> Stashed changes
         Route::resource('medicine', MedicineController::class);
 
         //Lamp

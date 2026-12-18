@@ -4,7 +4,7 @@
     <x-partials.admin.header header="Lengkapi informasi pakan untuk menambah persediaan" title="Tambah pakan"/>
     <x-partials.admin.breadcrumb />
     
-    <form id="create_form" data-create action="" method="POST" enctype="multipart/form-data">
+    <form id="create_form" data-create action="{{ route('admin.feed.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="flex flex-col gap-[20px]">
@@ -18,7 +18,7 @@
                         <div class="grid grid-cols-2 gap-2.5">
                             <x-ui.input data-origin="" label="Kode" name="code"></x-ui.input>
                             <x-ui.input data-origin="" label="Nama pakan" name="name"></x-ui.input>
-                            <x-ui.select label="Tipe" name="type">
+                            <x-ui.select label="Tipe" name="feed_type">
                                 <x-slot:options>
                                     <option value="" disabled selected>Pilih tipe</option>
                                     <option value="starter">Starter</option>
@@ -42,7 +42,6 @@
                     <div class="flex-1">
                         <div class="grid grid-cols-2 gap-2.5">
                             <x-ui.input label="Brand" name="brand"></x-ui.input>
-                            <x-ui.input label="Stok" name="stock"></x-ui.input>
                             <x-ui.select label="Ketersediaan" name="is_active">
                                 <x-slot:options>
                                     <option value="" disabled selected>Ketersediaan</option>
@@ -50,7 +49,9 @@
                                     <option value="0">Tidak tersedia</option>
                                 </x-slot:options>
                             </x-ui.select>
-                            <x-ui.textarea label="Deskripsi" name="description"></x-ui.textarea>
+                            <div class="col-span-2">
+                                <x-ui.textarea label="Deskripsi" name="description"></x-ui.textarea>
+                            </div>
                         </div>
                     </div>                    
                 </div>
