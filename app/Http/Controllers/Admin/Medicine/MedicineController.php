@@ -122,7 +122,7 @@ class MedicineController extends Controller
 
         $medicine->update($validate);
 
-        return redirect()->route('admin.medicine.index');
+        return redirect()->route('admin.medicine.index')->with('success', 'Data obat berhasil diperbarui.');
     }
 
     /**
@@ -138,7 +138,7 @@ class MedicineController extends Controller
 
         $medicine->delete();
 
-        return redirect()->route('admin.medicine.index');
+        return redirect()->route('admin.medicine.index')->with('success', 'Berhasil hapus data');
     }
 
     public function bulkDestroy(Request $request)
@@ -158,6 +158,6 @@ class MedicineController extends Controller
         }
 
 
-        return redirect()->route('admin.medicine.index');
+        return redirect()->route('admin.medicine.index')->with('success', 'Berhasil hapus semua data');
     }
 }
