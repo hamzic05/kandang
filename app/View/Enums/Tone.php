@@ -49,11 +49,35 @@ enum Tone: string
         };
     }
 
+    public function borderv2() {
+        return match($this) {
+            $this::Default => 'border border-hijau',
+            $this::Warning => 'border border-kuning',
+            $this::Danger => 'border border-merah',
+        };
+    }
+
+    public function rawBorder() {
+        return match($this) {
+            $this::Default => 'border-hijau',
+            $this::Warning => 'border-kuning',
+            $this::Danger => 'border-merah',
+        };
+    }
+
     public function color() {
         return match($this) {
             $this::Default => 'var(--color-hijau)',
             $this::Warning => 'var(--color-kuning-batang)',
             $this::Danger => 'var(--color-merah-tua)',
+        };
+    }
+
+    public function varSoft() {
+        return match($this) {
+            $this::Default => 'var(--color-hijau-muda)',
+            $this::Warning => 'var(--color-kuning-muda)',
+            $this::Danger => 'var(--color-merah-muda)',
         };
     }
 

@@ -54,6 +54,8 @@ class MedicineController extends Controller
      */
     public function store(Request $request)
     {
+
+    dd($request->hasFile('image'));
         // code, name, type, form, brand, stock, is_active, description
         $data = $request->validate([
             'code' => 'required|string|max:30|unique:medicines,code',

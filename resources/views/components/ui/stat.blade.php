@@ -24,7 +24,7 @@
         <i class="fa-solid {{ $icon }} {{ $tone->text() }}"></i>
     @endif
     @if ($value)
-        <span class="angka-judul leading-tight {{ $tone->text() }}">{{ $value }}</span>
+        <span data-stat="value" class="angka-judul leading-tight {{ $tone->text() }}">{{ $value }}</span>
     @endif
-    @if ($label) <span data-label class="text-teks-redup text-sm">{{ $label }}</span> @endif
+    @if ($label) <span data-stat="label" data-label class="text-teks-redup text-sm">{{ $label }}</span> @endif
 </div>

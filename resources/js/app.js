@@ -1,24 +1,31 @@
-import "./bootstrap";
-import "./auth";
-import "./admin/sidebar";
-import "./admin/medicine_search";
-import "./admin/medicine_create";
-import "./admin/medicine_edit";
-import "./admin/inventory";
-import "./admin/upimg";
+
+import './bootstrap';
+import './component/switch';
+
+import './auth';
+import './admin/sidebar';
+import './admin/medicine_search';
+import './admin/medicine_create';
+import './admin/medicine_edit'
+import './admin/inventory';
+import './admin/upimg';
+
+import './admin/lamp/lamp';
+
+import './component/switch';
+import './component/progresarc';
+
 import { Notyf } from "notyf";
 import "notyf/notyf.min.css";
 
-document.addEventListener("DOMContentLoaded", function () {
-    /**
-     * @param {MouseEvent} event
-     * @param {HTMLElement} sideBarElement
-     */
-    function toggleSidebar(event, sideBarElement) {
-        const navToggle = event.target.closest("#ham_btn, #close_ham_btn");
-        const sideBarClose =
-            sideBarElement.classList.contains("translate-x-full");
-
+document.addEventListener("DOMContentLoaded", function () { 
+  /**
+   * @param {MouseEvent} event
+   * @param {HTMLElement} sideBarElement 
+   */
+  function toggleSidebar (event, sideBarElement) {
+    const navToggle = event.target.closest("#ham_btn, #close_ham_btn");
+    const sideBarClose = sideBarElement.classList.contains("translate-x-full");
         if (navToggle) {
             sideBarElement.classList.toggle("translate-x-full");
         }

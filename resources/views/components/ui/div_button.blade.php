@@ -25,7 +25,7 @@
         <i @if ($attributes->has('icon_id'))
             id ="{{ $attributes->get('icon_id') }}"
         @endif
-        class="fa-solid {{ $icon }}"></i>
+        class="fa-solid {{ $icon }}"></i>   
     @endif
     
     <span @if ($attributes->has('text_id'))

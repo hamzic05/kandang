@@ -20,5 +20,5 @@
 --}}
 
 <div class="bg-garis rounded-full overflow-hidden">
-    <div class="h-2.5 transition-all duration-300 bg-hijau" style="width: {{ $percentage }}%"></div>
+    <div class="h-2.5 transition-all duration-300 {{ $tone-bgSolid() }}" style="width: {{ $percentage }}%"></div>
 </div>

@@ -2,18 +2,24 @@
 
 namespace App\View\Components\Ui;
 
+use App\View\Enums\Tone;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class card extends Component
 {
+    public Tone $tone;
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public function __construct(
+        public ?string $icon = null,
+        public ?string $title = null,
+        string $tone = 'default'
+    )
     {
-        //
+        $this->tone = Tone::from($tone);
     }
 
     /**

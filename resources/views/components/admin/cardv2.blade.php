@@ -32,13 +32,13 @@
 --}}
 
 <div {{ $attributes->except('icon_color')->merge([
-    'class' => "relative kartu flex flex-col justify-between {$tone->border()}  p-[18px] space-y-3"])}}>
+    'class' => "relative kartu flex flex-col justify-between {$tone->border()}  p-[18px] space-y-3 border"])}}>
     <div class="flex justify-between items-center">
        <div class="flex items-center">
             @if ($icon)
                 <i class="fa-solid {{ $icon }} {{ $tone->text() }}"></i>
             @endif
-            <h2 class="text-lg text-tinta font-medium ml-1.5">{{ $title }}</h2>
+            <h2 data-cardv2="title" class="text-lg text-tinta font-medium ml-1.5">{{ $title }}</h2>
         </div>
 
         <div class="">

@@ -16,7 +16,6 @@ class Cardv2 extends Component
     public function __construct(
         public string $title = '',
         public ?string $icon = null,
-        public mixed $meta = null,
         string $tone = 'default' 
     )
     {

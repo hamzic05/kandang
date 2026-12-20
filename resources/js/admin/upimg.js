@@ -170,8 +170,7 @@ function eventImgToOrigin() {
  * @param {HTMLInputElement} inputfile
  */
 function show(file, zonename, zone) {
-    if (!file || file.type.startsWith("image/*")) return;
-    console.log(file);
+    if(!file || file.type.startsWith('image/*')) return;
     const image = zone.querySelector(`[data-prevw="${zonename}"]`);
     const placeholder = zone.querySelector(`[data-placeholder="${zonename}"]`);
     const xmark = zone.querySelector("#xmark");

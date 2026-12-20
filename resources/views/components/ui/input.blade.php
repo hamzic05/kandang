@@ -33,7 +33,7 @@
             
             {{ $attributes->merge([
                 'class' => "field w-full rounded-lg border border-stone-300 text-sm outline-none px-3 py-2 focus:border-primary focus:ring-1 focus:ring-[#2f5d3a]"
-            ]) }}
+            ])}}
             />
         @if ($endIcon !== '')
             <i id="{{ $name }}_toggle" class="fa-solid {{ $endIcon }} absolute right-3 top-1/2 -translate-y-1/2"></i>
