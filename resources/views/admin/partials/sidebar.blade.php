@@ -6,7 +6,7 @@
     'admin.zones.*',
    ]);
   $isChickenActive = request()->routeIs([
-    'admin.chickens.*'
+    'admin.flocks.*'
   ]);
 
   $isHealthActive = request()->routeIs('admin.health.*');
@@ -14,7 +14,7 @@
   $isMedicineActive = request()->routeIs('admin.medicine.*');
   $isIotControllActive = request()->routeIs('admin.iot-controll.*');
   $isHouseActive = request()->routeIs('admin.houses.*');
-  $isChickenMenuActive = request()->routeIs('admin.chickens.*');
+  $isChickenMenuActive = request()->routeIs('admin.flocks.*');
   $isZoneActive = request()->routeIs('admin.zones.*');
 
   $isLampActive = request()->routeIs('admin.lamp.*');
@@ -34,13 +34,13 @@
   <x-ui.nav-item :route="route('admin.dashboard.index')" :is_active="$isDashboardActive" name="Dashboard"></x-ui.nav-item>
   <x-ui.nav-item :route="'#'" :is_active="$isHealthActive" name="Kesehatan"></x-ui.nav-item>
 
-  <x-ui.nav-group name="Manajemen Kandang Ayam" :is_active="$isChickenHousesActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+  <x-ui.nav-group name="Kandang" :is_active="$isChickenHousesActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
     <x-ui.nav-item :route="route('admin.houses.index')" :is_active="$isHouseActive" name="Kandang Ayam"></x-ui.nav-item>
     <x-ui.nav-item :route="route('admin.zones.index')" :is_active="$isZoneActive" name="Zone Kandang"></x-ui.nav-item>
   </x-ui.nav-group>
 
-  <x-ui.nav-group name="Manajemen Kelompok Ayam" :is_active="$isChickenActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
-    <x-ui.nav-item :route="route('admin.chickens.index')" :is_active="$isChickenMenuActive" name="Kelompok Ayam"></x-ui.nav-item>
+  <x-ui.nav-group name="Kelompok" :is_active="$isChickenActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+    <x-ui.nav-item :route="route('admin.flocks.index')" :is_active="$isChickenMenuActive" name="Kelompok Ayam"></x-ui.nav-item>
     <x-ui.nav-item :route="route('admin.zones.index')" :is_active="$isZoneActive" name="Data Ayam"></x-ui.nav-item>
   </x-ui.nav-group>
 

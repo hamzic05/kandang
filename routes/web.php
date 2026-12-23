@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\Chickens\ChickenController;
 use App\Http\Controllers\Admin\Feed\FeedController;
+use App\Http\Controllers\Admin\Flocks\FlockController;
 use App\Http\Controllers\Admin\ForgotPasswordController;
 use App\Http\Controllers\Admin\Zone\ZoneChickenController;
 use App\Http\Controllers\Admin\Houses\HouseController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\Medicine\MedicineController;
 use App\Http\Controllers\Admin\RegisterController;
 use App\Http\Controllers\Admin\RegisteredGoogleController;
 use App\Http\Controllers\Admin\ResetPasswordController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -80,13 +82,13 @@ Route::prefix('admin')
         //feed
         Route::delete('feed/bulk-destroy', [FeedController::class, 'bulkDestroy'])->name('feed.bulkDestroy');
         Route::resource('feed', FeedController::class);
-
+        //flock
+        //Route::resource('flocks', FlockController::class)->except(['show']);
+        Route::resource('flocks', FlockController::class);
         //medicine
 
         Route::delete('medicine/bulk-destroy', [MedicineController::class, 'bulkDestroy'])->name('medicine.bulk-destroy');
-        // =======
-        //         Route::delete('medicine/bulk-destroy', [MedicineController::class, 'bulkDestroy'])->name('medicine.bulkDestroy');
-        // >>>>>>> Stashed changes
+       
         Route::resource('medicine', MedicineController::class);
 
         //Lamp

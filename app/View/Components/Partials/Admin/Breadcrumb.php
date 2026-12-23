@@ -8,6 +8,15 @@ use Illuminate\View\View;
 class Breadcrumb extends Component
 {
     public $breadcrumbs;
+    public $kandang = "Kandang";
+    public $kandang_ayam = "Kandang Ayam";
+    public $zona = "Zona Kandang";
+    public $kelompok = "Kelompok";
+    public $kelompok_ayam = "Kelompok Ayam";
+    public $pakan_obat = "Pakan dan Obat";
+    public $pakan = "Pakan";
+    public $obat = "Obat";
+    public $vitamin = "Vitamin";
 
     public function __construct()
     {
@@ -20,45 +29,56 @@ class Breadcrumb extends Component
             //houses
 
             'admin.houses.index' => [
-                ['title' => 'Manajemen Kandang', 'url' => null],
-                ['title' => 'Kandang Ayam', 'url' => null],          // halaman aktif, tanpa link
+                ['title' => $this->kandang, 'url' => null],
+                ['title' => $this->kandang_ayam, 'url' => null],          // halaman aktif, tanpa link
             ],
 
             'admin.houses.create' => [
-                ['title' => 'Manajemen Kandang', 'url' => null],
-                ['title' => 'Kandang Ayam', 'url' => route('admin.houses.index')],
+                ['title' => $this->kandang, 'url' => null],
+                ['title' => $this->kandang_ayam, 'url' => route('admin.houses.index')],
                 ['title' => 'Tambah Kandang', 'url' => null],
             ],
 
             'admin.houses.edit' => [
-                ['title' => 'Manajemen Kandang', 'url' => null],
-                ['title' => 'Kandang Ayam', 'url' => route('admin.houses.index')],
+                ['title' => $this->kandang, 'url' => null],
+                ['title' => $this->kandang_ayam, 'url' => route('admin.houses.index')],
                 ['title' => 'Ubah Kandang', 'url' => null],
             ],
 
             //zones
 
             'admin.zones.index' => [
-                ['title' => 'Manajemen Kandang Ayam', 'url' => null],
-                ['title' => 'Zona Kandang', 'url' => null],
+                ['title' => $this->kandang, 'url' => null],
+                ['title' => $this->zona, 'url' => null],
             ],
 
             'admin.zones.create' => [
-                ['title' => 'Manajemen Kandang Ayam', 'url' => null],
-                ['title' => 'Zona Kandang', 'url' => route('admin.zones.index')],
+                ['title' => $this->kandang, 'url' => null],
+                ['title' => $this->zona, 'url' => route('admin.zones.index')],
                 ['title' => 'Tambah Zona', 'url' => null],
             ],
 
             'admin.zones.show' => [
-                ['title' => 'Manajemen Kandang Ayam', 'url' => null],
-                ['title' => 'Zona Kandang', 'url' => route('admin.zones.index')],
+                ['title' => $this->kandang, 'url' => null],
+                ['title' => $this->zona, 'url' => route('admin.zones.index')],
                 ['title' => 'Detail Zona Kandang', 'url' => null],
             ],
 
             //chickens
             'admin.chickens.index' => [
-                ['title' => 'Manajemen Kelompok Ayam', 'url' => null],
                 ['title' => 'Kelompok Ayam', 'url' => null],
+            ],
+
+            //flocks
+            'admin.flocks.index' => [
+                ['title' => $this->kelompok, 'url' => null],
+                ['title' => $this->kelompok_ayam, 'url' => null],
+            ],
+            
+            'admin.flocks.create' => [
+                ['title' => $this->kelompok, 'url' => null],
+                ['title' => $this->kelompok_ayam, 'url' => route('admin.flocks.index')],
+                ['title' => 'Tambah kelompok Ayam', 'url' => null],
             ],
 
             //health
@@ -68,55 +88,55 @@ class Breadcrumb extends Component
 
             //feed and medicine
             'admin.feed.index' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Pakan', 'url' => null],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->pakan, 'url' => null],
             ],
 
             'admin.feed.create' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Pakan', 'url' => route('admin.feed.index')],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->pakan, 'url' => route('admin.feed.index')],
                 ['title' => 'Tambah pakan', 'url' => null],
             ],
 
             'admin.feed.edit' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Pakan', 'url' => route('admin.feed.index')],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->pakan, 'url' => route('admin.feed.index')],
                 ['title' => 'Edit pakan', 'url' => null],
             ],
 
             'admin.feed.show' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Pakan', 'url' => route('admin.feed.index')],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->pakan, 'url' => route('admin.feed.index')],
                 ['title' => 'Detail pakan', 'url' => null],
             ],
 
             // 
             'admin.medicine.index' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Obat', 'url' => null],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->obat, 'url' => null],
             ],
 
             'admin.medicine.create' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Obat', 'url' => route('admin.medicine.index')],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->obat, 'url' => route('admin.medicine.index')],
                 ['title' => 'Tambah obat', 'url' => null],
             ],
 
             'admin.medicine.edit' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Obat', 'url' => route('admin.medicine.index')],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->obat, 'url' => route('admin.medicine.index')],
                 ['title' => 'Edit obat', 'url' => null],
             ],
 
             'admin.medicine.show' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Obat', 'url' => route('admin.medicine.index')],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->obat, 'url' => route('admin.medicine.index')],
                 ['title' => 'Detail obat', 'url' => null],
             ],
 
             'admin.vitamin.*' => [
-                ['title' => 'Pakan dan Obat', 'url' => null],
-                ['title' => 'Vitamin', 'url' => null],
+                ['title' => $this->pakan_obat, 'url' => null],
+                ['title' => $this->vitamin, 'url' => null],
             ],
 
             // IOT Controll
