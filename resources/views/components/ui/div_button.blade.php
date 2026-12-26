@@ -17,7 +17,7 @@
 --}}
 
 <div {{ $attributes->except('icon_id', 'text_id')->merge([
-        'class' => "cursor-pointer flex items-center justify-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium  shadow-sm teks-lembut transition-colors " . ($tone ? $tone->schemeSolid() : App\View\Enums\Tone::from('white')->schemeSolid())
+        'class' => "cursor-pointer flex items-center justify-center gap-2 rounded-[10px] px-3.5 py-[11px] text-[15px] font-medium  shadow-sm teks-lembut transition-colors w-fit" . ($tone ? $tone->schemeSolid() : App\View\Enums\Tone::from('white')->schemeSolid())
     ])}}
     >
 

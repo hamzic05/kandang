@@ -1,5 +1,5 @@
 import './lamp'
-import { lampBus, state } from './lamp';
+import { initLamp, lampBus, state } from './lamp';
 
 /**
  * 
@@ -7,66 +7,37 @@ import { lampBus, state } from './lamp';
  */
 export function initControl(root) {
     if(!root) return;
-    const mode = root.querySelector('[data-auto]');
-    const allChecked = root.querySelector('[aria-checked]');
-    const allCheckedTitle = root.querySelector('[data-reff="title"]');
+    const modeBtn = root.querySelector('[data-auto]');
 
-    state.auto = mode.dataset.auto === 'true';
-    state.allOn = allChecked.getAttribute('aria-checked') === 'true';
+    renderMode(modeBtn);
+    lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'auto', values: {auto: state.auto}});
 
-    initMode(mode);
-    initAllChecked(allChecked, allCheckedTitle);
-
-    lampBus.listen('mode:change', () => initAllChecked(allChecked, allCheckedTitle));
-    allChecked.addEventListener('click', () => handleallChecked(allChecked, allCheckedTitle));
-    mode.addEventListener('click', () => handleMode(mode));
+    modeBtn.addEventListener('click', () => {
+        setMode(modeBtn);
+        renderMode(modeBtn);
+        if(state.auto) initLamp();
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'auto', values: {auto: state.auto}});
+    });
 }
 
 /**
  * 
- * @param {HTMLElement} mode 
+ * @param {HTMLElement} modeBtn 
+ * @returns
  */
-function initMode(mode) {
-    if(!mode) return;
-
-    mode.setAttribute('data-auto', String(state.auto));
-    mode.querySelector('#text').textContent = state.auto ? 'Otomatis' : 'Manual';
-}
-
-/**
- * 
- * @param {HTMLElement} swtch 
- * @param {HTMLElement} title 
- */
-function initAllChecked(swtch, title) {
-    if(!swtch || !title) return;
+function renderMode(modeBtn) {
+    if(!modeBtn) return;
     
-    swtch.setAttribute('aria-disabled', String(state.auto));
-    swtch.setAttribute('aria-checked', String(state.allOn));
-    title.textContent = state.allOn ? 'Matikan semua lampu' : 'Nyalakan semua lampu';
+    modeBtn.setAttribute('data-auto', String(state.auto));
+    modeBtn.querySelector('#text').textContent = state.auto ? 'Otomatis' : 'Manual';
 }
 
 /**
  * 
- * @param {HTMLElement} mode 
+ * @param {HTMLElement} modeBtn
+ * @returns
  */
-function handleMode(mode) {
-    if(!mode) return;
-
+function setMode(modeBtn) {
+    if(!modeBtn) return;
     state.auto = !state.auto;
-    lampBus.emit('mode:change', {mode: state.auto});
-    initMode(mode);
-}
-
-/**
- * 
- * @param {HTMLElement} swtch 
- * @param {HTMLElement} title 
- * @returns 
- */
-function handleallChecked(swtch, title) {
-    if(!swtch) return;
-    if(state.auto) return;
-    state.allOn = !state.allOn;
-    initAllChecked(swtch, title)
 }

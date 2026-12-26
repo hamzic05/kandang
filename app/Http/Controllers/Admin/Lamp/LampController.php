@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class LampController extends Controller
 {
+
+    private function espUrl(string $path): string
+    {
+        return rtrim(env('ESP_URL'), '/') . $path;
+    }
+
+
     /**
      * Display a listing of the resource.
      */

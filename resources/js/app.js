@@ -1,6 +1,6 @@
 
 import './bootstrap';
-import './component/switch';
+import './component/ui/switch';
 
 import './auth';
 import './admin/sidebar';
@@ -12,8 +12,11 @@ import './admin/upimg';
 
 import './admin/lamp/lamp';
 
-import './component/switch';
-import './component/progresarc';
+import './component/widgets/arc-control';
+
+import './component/ui/tri-switch';
+import './component/ui/switch';
+import './component/ui/progresarc';
 
 import { Notyf } from "notyf";
 import "notyf/notyf.min.css";
@@ -40,6 +43,12 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!sideBar) return;
         toggleSidebar(event, sideBar);
     });
+});
+
+export const timeFormat = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Jakarta",
 });
 
 /*dashboard admin*/

@@ -14,6 +14,7 @@ class ArcControlCard extends Component
      * Create a new component instance.
      */
     public function __construct(
+        public ?string $own = null,
         public string|int $current = 0,
         public string|int|null $target = null,
         public bool|string $active = false,

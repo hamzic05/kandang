@@ -1,5 +1,5 @@
 <div {{ $attributes->merge([
-    'class' => 'relative kartu ' . $tone->border() . ' p-[18px]'
+    'class' => 'relative kartu ' . $tone->border() . ' p-[10px] space-y-4'
 ])}}>
     <div class="flex items-center justify-between">
         <div class="flex items-center">

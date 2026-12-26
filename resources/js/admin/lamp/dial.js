@@ -1,50 +1,181 @@
 import { lampBus, state } from "./lamp";
 
 let root = null;
+const current = {
+    zone: null,
+    lamp: null
+}
+
 /**
  * 
  * @param {HTMLElement} root 
  */
 export function initDial(part) {
     if(!part) return;
+
     root = part;
+    current.zone = 'in';
+    current.lamp = 'a';
 
-    const swtch = root.querySelector('[role="switch"]');
-    let currentLamp = 'dalam';
+    const switchEl = root.querySelector('[role="switch"]');
 
-    render(currentLamp);
+    render();
 
-    swtch.addEventListener('click', () => handleActive(currentLamp, swtch));
-    lampBus.listen('lamp:change', event => render(currentLamp = event.detail.lamp));
+    switchEl.addEventListener('click', () => {
+        if(state.auto) return;
+        setOn();
+
+        const data = state.lamps[current.zone].lamps[current.lamp];
+        renderOn(data);
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'on', values: {zone: current.zone, lamp: current.lamp, data: data}});
+    });
+
+    lampBus.listen('lamp:command', event => {
+        if(event.detail.type !== 'dial') return;
+        render(current.zone = event.detail.values.zone, current.lamp = event.detail.values.lamp);
+    });
+
+    lampBus.listen('lamp:command', event => {
+        if(event.detail.type !== 'mode') return;
+        if(event.detail.values.zone !== current.zone) return;
+
+        const data = state.lamps[current.zone].lamps[current.lamp];
+
+        renderSwitch(data);
+        renderOn(data);
+    });
+
+    lampBus.listen('progresarc:command', event => {
+        if(event.detail.type !== 'pct') return;
+
+        console.log('progresarc command')
+        const values = event.detail.values;
+
+        setPct(current.zone, current.lamp, values);
+
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'pct', values: {zone: current.zone, lamp: current.lamp, level: state.lamps[current.zone].lamps[current.lamp].level}});
+    });
+
+    lampBus.listen('arc-con:command', event => {
+        if(event.detail.type !== 'pct') return;
+
+        const values = event.detail.values;
+        const data = state.lamps[current.zone].lamps[current.lamp];
+
+        setPct(current.zone, current.lamp, values);
+        renderPct(data);
+
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'pct', values: {zone: current.zone, lamp: current.lamp, level: state.lamps[current.zone].lamps[current.lamp].level}});
+    });
+
+    lampBus.listen('lamp:command', event => {
+        if(event.detail.type !== 'auto') return;
+        render();
+    });
+}
+
+function render() {
+    if(!current.zone || !current.lamp) return;
+    const data = state.lamps[current.zone].lamps[current.lamp];
+    
+    renderHeader(data);
+    renderCi(data);
+    renderProgArc(data);
+}
+
+function renderHeader(data) {
+    const hTitle = root.querySelector('[data-cardv2="title"]');
+
+    hTitle.textContent = data.label;
+    renderSwitch(data);
 }
 
 /**
- * 
- * @param {string} lamp
- * @param {HTMLElement} root
+ * @param {object} data
  * @returns
  */
-function render(lamp) {
-    if(lamp.trim() === '') return;
-    let data = state.lamps[lamp];
+function renderCi(data) {
+    const ciTitle = root.querySelector('[data-ci="title"]');
 
-    root.querySelector('[role="progresarc"]').style.setProperty('--pct', data.level);
-    root.querySelector('[data-stat="value"]').textContent = `${Math.round(data.level)} %`
-    root.querySelector('[role="switch"]').setAttribute('aria-checked', data.on);
-
-    root.querySelector('[data-cardv2="title"]').textContent = data.label;
-    root.querySelector('[data-stat="label"]').textContent = data.on ? 'Menyala' : 'Mati';
+    if(!data || !ciTitle) return;
+    ciTitle.textContent = state.lamps[current.zone].title;
+    renderOnline(data);
 }
 
 /**
  * 
- * @param {string} lamp 
- * @param {HTMLElement} swtch 
+ * @param {object} data
  * @returns 
  */
-function handleActive(lamp, swtch) {
-    if(lamp.trim() === '' || !swtch) return;
-    
-    state.lamps[lamp].on = !state.lamps[lamp].on;
-    render(lamp);
+function renderProgArc(data) {
+    if(!data) return;
+    renderPct(data);
+    renderOn(data);
+}
+
+/**
+ * 
+ * @param {object} data 
+ * @returns 
+ */
+function renderSwitch(data) {
+    const switchEl = root.querySelector('[role="switch"]');
+    if(!data || !switchEl) return;
+
+    switchEl.setAttribute('aria-disabled', state.auto);
+    switchEl.setAttribute('aria-checked', data.on);
+}
+
+/**
+ * 
+ * @param {object} data 
+ * @returns 
+ */
+function renderOnline(data) {
+    const onlineEl = root.querySelector('[data-online="lamp"]');
+
+    if(!data || !onlineEl) return;
+    onlineEl.textContent = data.online ? '● online' : '● offline';
+    onlineEl.dataset.tone = data.online ? 'default' : 'danger';
+}
+
+function renderPct(data) {
+    const progresArcEl = root.querySelector('[role="progresarc"]');
+    const pctEl = root.querySelector('[data-stat="value"]');
+
+    if(!data || !progresArcEl || !pctEl) return;
+    progresArcEl.style.setProperty('--pct', data.level);
+    pctEl.textContent = `${data.level}%`;
+}
+
+/**
+ * 
+ * @param {object} data 
+ * @returns 
+ */
+function renderOn(data) {
+    const activeEl = root.querySelector('[data-stat="label"]');
+
+    if(!data || !activeEl) return;
+    activeEl.textContent = data.on ? 'Menyala' : 'Mati';
+}
+
+function setOnline() {}
+
+function setOn() {
+    if(!current.zone || !current.lamp) return;
+    state.lamps[current.zone].lamps[current.lamp].on = !state.lamps[current.zone].lamps[current.lamp].on;
+}
+
+/**
+ * 
+ * @param {string} zone
+ * @param {string} lamp
+ * @param {object} values
+ * @returns 
+ */
+function setPct(zone, lamp, values) {
+    if(zone.trim() === '' || lamp.trim() === '' || !values || typeof values !== 'object') return;
+
+    state.lamps[zone].lamps[lamp].level = Math.round(values.pct);
 }

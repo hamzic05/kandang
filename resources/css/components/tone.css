@@ -1,0 +1,103 @@
+@layer components {
+    [data-tone="default"] {
+        --tone-color: var(--color-hijau);
+        --tone-soft: var(--color-hijau-muda);
+        --tone-bg: var(--color-hijau-muda);
+        --tone-bg-hover: var(--color-hijau);
+        --tone-solid-bg: var(--color-hijau);
+        --tone-solid-hover: var(--color-hijau-tua);
+        --tone-scheme-hover: var(--color-hijau-muda-hover);
+        --tone-border: var(--color-garis);
+        --tone-border-v2: var(--color-hijau);
+        --tone-raw-border: var(--color-hijau);
+    }
+
+    [data-tone="warning"] {
+        --tone-color: var(--color-kuning);
+        --tone-soft: var(--color-kuning-muda);
+        --tone-bg: var(--color-kuning-muda);
+        --tone-bg-hover: var(--color-kuning-tua);
+        --tone-solid-bg: var(--color-kuning);
+        --tone-solid-hover: var(--color-kuning-tua);
+        --tone-scheme-hover: var(--color-kuning-muda-hover);
+        --tone-border: var(--color-kuning-batang);
+        --tone-border-v2: var(--color-kuning);
+        --tone-raw-border: var(--color-kuning);
+    }
+
+    [data-tone="danger"] {
+        --tone-color: var(--color-merah);
+        --tone-soft: var(--color-merah-muda);
+        --tone-bg: var(--color-merah-muda);
+        --tone-bg-hover: var(--color-merah-tua);
+        --tone-solid-bg: var(--color-merah);
+        --tone-solid-hover: var(--color-merah-tua);
+        --tone-scheme-hover: var(--color-merah-muda-hover);
+        --tone-border: var(--color-merah-tua);
+        --tone-border-v2: var(--color-merah);
+        --tone-raw-border: var(--color-merah);
+    }
+
+    [data-tone="white"] {
+        --tone-color: var(--color-black);
+        --tone-soft: var(--color-white);
+        --tone-bg: var(--color-white);
+        --tone-bg-hover: var(--color-stone-100);
+        --tone-solid-bg: var(--color-white);
+        --tone-solid-hover: var(--color-stone-100);
+        --tone-scheme-hover: var(--color-stone-100);
+        --tone-border: var(--color-stone-200);
+        --tone-border-v2: var(--color-stone-300);
+        --tone-raw-border: var(--color-stone-300);
+    }
+
+    .tone-text {
+        color: var(--tone-color);
+    }
+
+    .tone-text-inverse {
+        color: white;
+    }
+
+    .tone-bg {
+        background-color: var(--tone-bg);
+    }
+
+    .tone-bg-solid {
+        background-color: var(--tone-solid-bg);
+    }
+
+    .tone-bg-hover:hover {
+        background-color: var(--tone-bg-hover);
+    }
+
+    .tone-border {
+        border: 1px solid var(--tone-border);
+    }
+
+    .tone-border-v2 {
+        border: 1px solid var(--tone-border-v2);
+    }
+
+    .tone-raw-border {
+        border-color: var(--tone-raw-border);
+    }
+
+    .tone-scheme-hover:hover {
+        background-color: var(--tone-scheme-hover);
+    }
+
+    .tone-solid-hover:hover {
+        background-color: var(--tone-solid-hover);
+    }
+
+    .tone-hover-soft:hover {
+        background-color: var(--tone-bg);
+        color: var(--tone-color);
+    }
+
+    .tone-hover-solid:hover {
+        background-color: var(--tone-solid-bg);
+        color: white;
+    }
+}

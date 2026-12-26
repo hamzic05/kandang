@@ -3,13 +3,14 @@
 namespace App\View\Components\Admin;
 
 use App\View\Enums\Tone;
+use App\View\Enums\Tonev2;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class Cardv2 extends Component
 {
-    public Tone $tone;
+    public Tonev2 $tone;
     /**
      * Create a new component instance.
      */
@@ -19,7 +20,7 @@ class Cardv2 extends Component
         string $tone = 'default' 
     )
     {
-        $this->tone = Tone::from($tone);
+        $this->tone = Tonev2::from($tone);
     }
 
     /**

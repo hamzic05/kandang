@@ -1,4 +1,5 @@
 <div {{ $attributes->merge([
+    'data-component' => 'progresarc',
     'role' => 'progresarc',
     'class' => 'relative aspect-square w-38 touch-none select-none flex flex-col justify-center item-center',
     'style' => '--pct:' . $percentage . ';' . 

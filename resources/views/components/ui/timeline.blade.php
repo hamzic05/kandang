@@ -15,7 +15,7 @@
     <x-ui.timeline :steps="$schedules"></x-ui.timeline>
 --}}
 
-<div class="flex overflow-x-auto">
+<div data-component="timeline" role="timeline" class="flex overflow-x-auto">
     @foreach ($steps as $d)
         @php
             $isFirstFalse = $d->id === $nextId;

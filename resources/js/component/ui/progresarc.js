@@ -1,15 +1,20 @@
+import { EventBus } from "../../lib/event-bus";
+
 let root = null;
 let area = null;
 let statv = null;
 let dragging = false;
+let progArcBus = null; 
 
 document.addEventListener('DOMContentLoaded', function () {
     root = document.querySelector('[role="progresarc"]');
     if(!root) return;
 
+    progArcBus = EventBus.getInstance();
     area = root.querySelector('[data-arc="area"]');
     statv = root.querySelector('[data-stat="value"]');
     const thumb = root.querySelector('[data-arc="thumb"]');
+    const brightnesEls = root.querySelectorAll('[data-brightness]');
 
     thumb.addEventListener('pointerdown', () => dragging = true);
     area.addEventListener('pointermove', e => {
@@ -39,4 +44,5 @@ function updateSlider(e) {
     console.log(percentage);
     root.style.setProperty('--pct', percentage);
     statv.textContent = `${Math.round(percentage)} %`;
+    progArcBus.emit('progresarc:command', {id: crypto.randomUUID(), type: 'pct', values: {pct: percentage}});
 }
