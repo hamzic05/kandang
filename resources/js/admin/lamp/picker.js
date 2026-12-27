@@ -57,7 +57,7 @@ function renderLamps(wrapper) {
     lamps.forEach(lamp => {
         renderLamp(lamp);
 
-        lamp.addEventListener('click', () => lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'dial', values: {zone: lamp.dataset.zone, lamp: lamp.dataset.lamp}}));
+        lamp.addEventListener('click', () => lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'dial', values: {zone: lamp.dataset.zone, lamp: lamp.dataset.lamp}, timestamp: Date.now()})); // rvsi
 
         lampBus.listen('lamp:command', event => {
             if(event.detail.type !== 'pct') return;
@@ -173,15 +173,15 @@ function hanTs(wrapper, active) {
     switch(active) {
         case 'on':
             lampsOn(zone);
-            lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'mode', values: {zone: zone, mode: 'on'}});
+            lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'mode', values: {zone: zone, mode: 'on'}, timestamp: Date.now()});
             break;
         case 'off':
             lampsOff(zone);
-            lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'mode', values: {zone: zone, mode: 'off'}});
+            lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'mode', values: {zone: zone, mode: 'off'}, timestamp: Date.now()});
             break;
         default:
             lampsAuto(zone);
-            lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'mode', values: {zone: zone, mode: 'auto'}});
+            lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'mode', values: {zone: zone, mode: 'auto'}, timestamp: Date.now()});
     }
 }
 

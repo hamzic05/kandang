@@ -74,7 +74,21 @@
         <x-admin.cardv2 data-part="picker" title="Lampu" icon="fa-lightbulb" class="">
             <div class="flex flex-col gap-2.5">
                 <div class="grid grid-cols-3 gap-2.5">
-                    <x-admin.cardv2 data-part="log" title="Log aksi"></x-admin.cardv2>
+                    <x-admin.cardv2 data-part="log" title="Log aksi">
+                        <div class="h-[16rem] overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
+                            <div data-wrapper="lamp-log" class="space-y-2">
+                                <template data-template="lamp-log">
+                                    <x-ui.card title="Lampu A - Dalam" class="space-y-2">
+                                        <x-slot:meta>
+                                            <x-ui.kpi-pill data-status="lamp" pad="p-1" :label="'confirmed'" class="border-garis font-semibold" :tone="'default'"/>
+                                        </x-slot:meta>
+        
+                                        <x-ui.info-card icon="fa-clock" title="08.00 - Menyala 100%"/>
+                                    </x-ui.card>
+                                </template>
+                            </div>
+                        </div>
+                    </x-admin.cardv2>
 
                     <x-admin.cardv2 data-part="dial" title="Lampu Luar" icon="fa-lightbulb" class="h-fit">
                         <x-slot:meta>

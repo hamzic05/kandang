@@ -10,13 +10,13 @@ export function initControl(root) {
     const modeBtn = root.querySelector('[data-auto]');
 
     renderMode(modeBtn);
-    lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'auto', values: {auto: state.auto}});
+    lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'auto', values: {auto: state.auto}, timestamp: Date.now()});
 
     modeBtn.addEventListener('click', () => {
         setMode(modeBtn);
         renderMode(modeBtn);
         if(state.auto) initLamp();
-        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'auto', values: {auto: state.auto}});
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'auto', values: {auto: state.auto}, timestamp: Date.now()});
     });
 }
 

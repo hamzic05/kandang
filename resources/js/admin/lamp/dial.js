@@ -27,7 +27,7 @@ export function initDial(part) {
 
         const data = state.lamps[current.zone].lamps[current.lamp];
         renderOn(data);
-        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'on', values: {zone: current.zone, lamp: current.lamp, data: data}});
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'on', values: {zone: current.zone, lamp: current.lamp, data: data}, timestamp: Date.now()});
     });
 
     lampBus.listen('lamp:command', event => {
@@ -53,7 +53,7 @@ export function initDial(part) {
 
         setPct(current.zone, current.lamp, values);
 
-        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'pct', values: {zone: current.zone, lamp: current.lamp, level: state.lamps[current.zone].lamps[current.lamp].level}});
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'pct', values: {zone: current.zone, lamp: current.lamp, data: state.lamps[current.zone].lamps[current.lamp]}, timestamp: Date.now()});
     });
 
     lampBus.listen('arc-con:command', event => {
@@ -65,7 +65,7 @@ export function initDial(part) {
         setPct(current.zone, current.lamp, values);
         renderPct(data);
 
-        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'pct', values: {zone: current.zone, lamp: current.lamp, level: state.lamps[current.zone].lamps[current.lamp].level}});
+        lampBus.emit('lamp:command', {id: crypto.randomUUID(), type: 'pct', values: {zone: current.zone, lamp: current.lamp, data: state.lamps[current.zone].lamps[current.lamp]}, timestamp: Date.now()});
     });
 
     lampBus.listen('lamp:command', event => {

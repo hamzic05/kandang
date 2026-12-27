@@ -16,6 +16,7 @@ class KpiPill extends Component
      */
     public function __construct(
         public string $pad = 'px-4 py-2.5',
+        public ?string $icon = null,
         public string|int|null $value = null,
         public ?string $label = null,
         string $tone = 'default'

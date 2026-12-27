@@ -23,6 +23,7 @@
     'data-dash' => 'kpi-total',
     'class' => 'rounded-[10px] border tone-border-v2 ' . $pad . ' text-sm whitespace-nowrap tone-bg tone-text'
 ])}}>
-    @if ($value) {{ $value }} @endif 
-    @if ($label) {{ $label }} @endif 
+    @if ($icon) <i class="fa-solid {{ $icon }} tone-text"></i> @endif 
+    @if ($value) <span>{{ $value }}</span> @endif 
+    @if ($label) <span data-kpi-pill="label">{{ $label }}</span> @endif 
 </div>
