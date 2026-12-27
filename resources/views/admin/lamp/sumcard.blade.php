@@ -35,7 +35,7 @@
 @endphp
 
 <section id="category_container" aria-label="Angka ringkas" class="flex flex-col gap-4">
-    <div class="flex flex-col gap-2.5 border">
+    <div class="flex flex-col gap-2.5">
         <div class="grid grid-cols-3 gap-2.5">
             <x-admin.cardv2 title="Lampu Kandang" icon="fa-calendar-day" class=" col-span-2">
                 <x-slot:meta>
@@ -48,9 +48,9 @@
                 </div>
             </x-admin.cardv2>
 
-            <div class="border flex-1">
+            <x-admin.cardv2 title="Jadwal lampu" icon="fa-calendar-days">
 
-            </div>
+            </x-admin.cardv2>
         </div>
 
         <div data-part="stats" class="grid grid-cols-4 gap-2.5">

@@ -169,7 +169,6 @@ function hanTs(wrapper, active) {
     if(!wrapper || active.trim() === '') return;
     const zone = wrapper.dataset.partWrapper;
 
-
     switch(active) {
         case 'on':
             lampsOn(zone);
