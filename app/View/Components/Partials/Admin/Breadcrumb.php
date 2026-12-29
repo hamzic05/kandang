@@ -64,11 +64,28 @@ class Breadcrumb extends Component
                 ['title' => $this->zona, 'url' => route('admin.zones.index')],
                 ['title' => 'Detail Zona Kandang', 'url' => null],
             ],
+            'admin.houses.zones.contiguous' => [
+                ['title' => $this->kandang, 'url' => route('admin.houses.index')],
+                ['title' => $this->zona, 'url' => route('admin.zones.index')],
+                ['title' => 'Tambah Kamar Berurutan', 'url' => null],
+            ],
 
             //chickens
-            'admin.houses.chickens.index' => [
+            'admin.chickens.index' => [
                 ['title' => $this->kelompok, 'url' => null],
                 ['title' => $this->ayam, 'url' => null],
+            ],
+
+            'admin.chickens.create' => [
+                ['title' => $this->kelompok, 'url' => null],
+                ['title' => $this->ayam, 'url' => route('admin.chickens.index')],
+                ['title' => 'Daftarkan Ayam', 'url' => null],
+            ],
+
+            'admin.chickens.edit' => [
+                ['title' => $this->kelompok, 'url' => null],
+                ['title' => $this->ayam, 'url' => route('admin.chickens.index')],
+                ['title' => 'Ubah Daftar Ayam', 'url' => null],
             ],
 
             //flocks
@@ -76,12 +93,13 @@ class Breadcrumb extends Component
                 ['title' => $this->kelompok, 'url' => null],
                 ['title' => $this->kelompok_ayam, 'url' => null],
             ],
-            
+
             'admin.flocks.create' => [
                 ['title' => $this->kelompok, 'url' => null],
                 ['title' => $this->kelompok_ayam, 'url' => route('admin.flocks.index')],
                 ['title' => 'Tambah kelompok Ayam', 'url' => null],
             ],
+            
 
             //health
             'admin.health.*' => [

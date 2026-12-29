@@ -54,11 +54,6 @@ Route::prefix('admin')
         //house
         Route::resource('houses', HouseController::class);
         //zone
-        Route::get(
-            'zones/contiguous/{id}',
-            [ZoneChickenController::class, 'contiguous']
-        )->name('zones.contiguous');
-
         Route::patch(
             'zones/changeStatus/{id}/status',
             [ZoneChickenController::class, 'changeStatus']

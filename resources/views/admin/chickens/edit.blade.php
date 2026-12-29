@@ -1,7 +1,7 @@
 @extends('admin.index')
 
 @section('content')
-    <x-partials.admin.header header="Informasi Ayam" title="Ubah Ayam"/>
+    <x-partials.admin.header header="Informasi Ayam" title="Ubah Daftar Ayam"/>
     <x-partials.admin.breadcrumb />
 
     @php

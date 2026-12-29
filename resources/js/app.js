@@ -6,7 +6,7 @@ import './auth';
 import './admin/sidebar';
 import './admin/medicine_search';
 import './admin/medicine_create';
-import './admin/medicine_edit'
+import './admin/medicine_edit';
 import './admin/inventory';
 import './admin/upimg';
 
@@ -21,14 +21,15 @@ import './component/ui/progresarc';
 import { Notyf } from "notyf";
 import "notyf/notyf.min.css";
 
-document.addEventListener("DOMContentLoaded", function () { 
-  /**
-   * @param {MouseEvent} event
-   * @param {HTMLElement} sideBarElement 
-   */
-  function toggleSidebar (event, sideBarElement) {
-    const navToggle = event.target.closest("#ham_btn, #close_ham_btn");
-    const sideBarClose = sideBarElement.classList.contains("translate-x-full");
+document.addEventListener("DOMContentLoaded", function () {
+    /**
+     * @param {MouseEvent} event
+     * @param {HTMLElement} sideBarElement
+     */
+    function toggleSidebar(event, sideBarElement) {
+        const navToggle = event.target.closest("#ham_btn, #close_ham_btn");
+        const sideBarClose = sideBarElement.classList.contains("translate-x-full");
+
         if (navToggle) {
             sideBarElement.classList.toggle("translate-x-full");
         }
@@ -39,6 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const sideBar = document.querySelector("#side_bar");
+
     document.addEventListener("click", (event) => {
         if (!sideBar) return;
         toggleSidebar(event, sideBar);
@@ -50,6 +52,42 @@ export const timeFormat = new Intl.DateTimeFormat("id-ID", {
     minute: "2-digit",
     timeZone: "Asia/Jakarta",
 });
+
+/* ---------- Tanggal dan jam seluruh halaman admin ---------- */
+
+const tanggalFormat = new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
+});
+
+const jamLengkapFormat = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Jakarta",
+});
+
+function updateTanggal() {
+    const sekarang = new Date();
+
+    const tanggal = tanggalFormat.format(sekarang);
+    const jam = jamLengkapFormat.format(sekarang);
+
+    document.querySelectorAll('[data-dash="tanggal"]').forEach((element) => {
+        element.textContent = `${tanggal} · ${jam} WIB`;
+    });
+}
+
+// Tampilkan langsung saat halaman dibuka
+updateTanggal();
+
+// Perbarui jam setiap detik
+setInterval(updateTanggal, 1000);
+
 
 /*dashboard admin*/
 
@@ -106,13 +144,14 @@ if (root) {
     };
 
     /* ---------- Utilitas ---------- */
+
     // Dicari di seluruh dokumen, supaya footer (di luar <main>) ikut terjangkau.
     const part = (name) => document.querySelector(`[data-dash="${name}"]`);
 
     function make(tag, className = "", text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
-        if (text !== undefined) node.textContent = text; // aman dari XSS
+        if (text !== undefined) node.textContent = text;
         return node;
     }
 
@@ -141,6 +180,7 @@ if (root) {
     };
 
     /* ---------- Aturan status kamar ---------- */
+
     // Baik: HD di atas target. Pantau: sampai 5 poin di bawah target.
     // Cek: lebih rendah dari itu, atau kematian melewati batas.
     function statusKamar(k, cfg) {
@@ -152,18 +192,22 @@ if (root) {
     }
 
     /* ---------- Render ---------- */
+
     function renderKpi(rooms, cfg) {
         let telur = 0,
             populasi = 0,
             mati = 0,
             perluCek = 0;
+
         for (const k of rooms) {
             telur += num(k.total_telur);
             populasi += num(k.populasi);
             mati += num(k.ayam_mati);
             if (statusKamar(k, cfg) !== "baik") perluCek += 1;
         }
+
         const hd = populasi > 0 ? (telur / populasi) * 100 : 0;
+
         const set = (name, text) => {
             const n = part(name);
             if (n) n.textContent = text;
@@ -176,6 +220,7 @@ if (root) {
 
         // Kartu "perlu dicek" berwarna kuning bila ada kamar bermasalah
         const kartu = part("kpi-cek-card");
+
         if (kartu) {
             const warn = perluCek > 0;
             kartu.classList.toggle("bg-kuning-muda", warn);
@@ -190,6 +235,7 @@ if (root) {
     function renderRooms(rooms, cfg) {
         const wrap = part("kamar");
         if (!wrap) return;
+
         wrap.replaceChildren();
 
         for (const k of rooms) {
@@ -200,6 +246,7 @@ if (root) {
             const card = make("article", KELAS.kartuKamar);
 
             const head = make("div", "flex items-center justify-between");
+
             head.append(
                 make("h2", KELAS.namaKamar, `Kamar ${k.kamar}`),
                 make("span", `${KELAS.lencana} ${tone.lencana}`, tone.label),
@@ -210,6 +257,7 @@ if (root) {
                 `${KELAS.angkaKamar} ${tone.angka}`,
                 `${fmtInt.format(Math.round(hd))}%`,
             );
+
             const meta = make(
                 "div",
                 KELAS.metaKamar,
@@ -222,10 +270,11 @@ if (root) {
             jalur.setAttribute("aria-valuemin", "0");
             jalur.setAttribute("aria-valuemax", "100");
             jalur.setAttribute("aria-valuenow", String(Math.round(hd)));
+
             const isi = make("div", `${KELAS.isiJalur} ${tone.isi}`);
             isi.style.width = `${Math.max(0, Math.min(100, hd))}%`;
-            jalur.append(isi);
 
+            jalur.append(isi);
             card.append(head, angka, meta, jalur);
             wrap.append(card);
         }
@@ -234,13 +283,16 @@ if (root) {
     function renderChart(series, cfg) {
         const plot = part("grafik");
         const labels = part("grafik-label");
+
         if (!plot || !labels) return;
+
         plot.replaceChildren();
         labels.replaceChildren();
 
         const target = make("div", KELAS.garisTarget);
         target.style.bottom = `${cfg.targetHd}%`;
         target.setAttribute("aria-hidden", "true");
+
         target.append(
             make(
                 "span",
@@ -248,12 +300,15 @@ if (root) {
                 `target ${fmtInt.format(cfg.targetHd)}%`,
             ),
         );
+
         plot.append(target);
 
         const nilai = [];
+
         for (const p of series) {
             const hd = num(p.hd);
             const d = parseDate(p.tanggal);
+
             const teksTanggal = d
                 ? new Intl.DateTimeFormat("id-ID", {
                       day: "numeric",
@@ -265,13 +320,16 @@ if (root) {
                 "div",
                 `${KELAS.batang} ${hd < cfg.targetHd ? KELAS.batangRendah : KELAS.batangNormal}`,
             );
+
             bar.style.height = `${Math.max(0, Math.min(100, hd))}%`;
             bar.tabIndex = 0;
             bar.setAttribute("role", "img");
+
             bar.setAttribute(
                 "aria-label",
                 `${teksTanggal}, produksi ${fmtOne.format(hd)} persen`,
             );
+
             bar.append(
                 make(
                     "span",
@@ -279,15 +337,18 @@ if (root) {
                     `${teksTanggal}: ${fmtOne.format(hd)}%`,
                 ),
             );
+
             plot.append(bar);
 
             labels.append(
                 make("span", KELAS.labelHari, d ? String(d.getDate()) : ""),
             );
+
             nilai.push(hd);
         }
 
         plot.setAttribute("role", "group");
+
         plot.setAttribute(
             "aria-label",
             `Produksi ${series.length} hari terakhir, terendah ${fmtOne.format(nilai.length ? Math.min(...nilai) : 0)} persen, tertinggi ${fmtOne.format(nilai.length ? Math.max(...nilai) : 0)} persen`,
@@ -297,6 +358,7 @@ if (root) {
     function renderAlerts(items) {
         const wrap = part("peringatan");
         if (!wrap) return;
+
         wrap.replaceChildren();
 
         if (!items.length) {
@@ -307,18 +369,23 @@ if (root) {
         }
 
         const list = make("ul", KELAS.daftarPeringatan);
+
         for (const a of items) {
             const kritis = String(a.tingkat).toLowerCase() === "kritis";
+
             const li = make(
                 "li",
                 `${KELAS.peringatan} ${kritis ? KELAS.peringatanKritis : KELAS.peringatanWaspada}`,
             );
+
             li.append(
                 make("span", KELAS.kamarPeringatan, `Kamar ${a.kamar}`),
                 document.createTextNode(a.pesan),
             );
+
             list.append(li);
         }
+
         wrap.append(list);
     }
 
@@ -327,20 +394,33 @@ if (root) {
             targetHd: num(data.target_hd) || 85,
             batasMati: data.batas_mati === undefined ? 3 : num(data.batas_mati),
         };
+
         const rooms = Array.isArray(data.status) ? data.status : [];
 
+        // Tanggal dashboard tetap mengikuti tanggal data dari server.
+        // Jam mengikuti waktu WIB saat ini.
         const tgl = part("tanggal");
-        if (tgl) tgl.textContent = formatDate(data.tanggal);
+
+        if (tgl) {
+            const tanggalData = formatDate(data.tanggal);
+            const jamSekarang = jamLengkapFormat.format(new Date());
+
+            tgl.textContent = tanggalData
+                ? `${tanggalData} · ${jamSekarang} WIB`
+                : `${tanggalFormat.format(new Date())} · ${jamSekarang} WIB`;
+        }
 
         renderKpi(rooms, cfg);
         renderRooms(rooms, cfg);
         renderChart(Array.isArray(data.grafik) ? data.grafik : [], cfg);
         renderAlerts(Array.isArray(data.peringatan) ? data.peringatan : []);
+
         renderFooter(true);
         root.removeAttribute("aria-busy");
     }
 
     /* ---------- Footer: tahun, status koneksi, jam pembaruan ---------- */
+
     const jamFmt = new Intl.DateTimeFormat("id-ID", {
         hour: "2-digit",
         minute: "2-digit",
@@ -349,30 +429,38 @@ if (root) {
 
     function renderFooter(ok) {
         const tahun = part("tahun");
+
         if (tahun) tahun.textContent = String(new Date().getFullYear());
 
         const titik = part("status-dot");
         const teks = part("status-teks");
+
         if (titik) {
             titik.classList.toggle("bg-hijau", ok);
             titik.classList.toggle("bg-merah", !ok);
             titik.classList.remove("bg-garis-tua", "animate-pulse");
         }
+
         if (teks) teks.textContent = ok ? "Terhubung" : "Gagal memuat";
 
         // Jam pembaruan hanya berubah bila data berhasil dimuat
         const waktu = part("diperbarui");
-        if (waktu && ok)
+
+        if (waktu && ok) {
             waktu.textContent = `Diperbarui ${jamFmt.format(new Date()).replace(":", ".")} WIB`;
+        }
     }
 
     /* ---------- Muat data ---------- */
+
     function showError(message) {
         const box = part("error");
+
         if (box) {
             box.textContent = message;
             box.classList.toggle("hidden", !message);
         }
+
         if (message) renderFooter(false);
     }
 
@@ -386,20 +474,28 @@ if (root) {
 
     async function load() {
         const url = root.dataset.url;
+
         if (!url) {
             const inline = readInline();
+
             if (inline) {
                 showError("");
                 render(inline);
-            } else showError("Data dashboard tidak ditemukan.");
+            } else {
+                showError("Data dashboard tidak ditemukan.");
+            }
+
             return;
         }
+
         try {
             const res = await fetch(url, {
                 headers: { Accept: "application/json" },
                 credentials: "same-origin",
             });
+
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
             showError("");
             render(await res.json());
         } catch {
@@ -411,16 +507,20 @@ if (root) {
     load();
 
     const detik = num(root.dataset.refresh);
+
     if (detik >= 10 && root.dataset.url) {
         setInterval(() => {
             if (!document.hidden) load();
         }, detik * 1000);
+
         document.addEventListener("visibilitychange", () => {
             if (!document.hidden) load();
         });
     }
 }
+
 /*end dashboard admin*/
+
 
 /* Notify Start */
 
