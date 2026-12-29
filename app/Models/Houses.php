@@ -19,6 +19,17 @@ class Houses extends Model
 
     public function zonechicken()
     {
-        return $this->hasMany(ZoneChicken::class);
+        return $this->hasMany(ZoneChicken::class,'house_id');
     }
+
+   public function freeZones()
+{
+    return $this->zonechicken()
+        ->where('status', 1)
+        ->whereDoesntHave('chickens', function ($query) {
+            $query->where('status', 'aktif');
+        })
+        ->orderBy('code');
+}
+    
 }

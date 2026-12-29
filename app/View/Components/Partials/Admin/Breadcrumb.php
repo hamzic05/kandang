@@ -11,6 +11,7 @@ class Breadcrumb extends Component
     public $kandang = "Kandang";
     public $kandang_ayam = "Kandang Ayam";
     public $zona = "Zona Kandang";
+    public $ayam = "Data Ayam";
     public $kelompok = "Kelompok";
     public $kelompok_ayam = "Kelompok Ayam";
     public $pakan_obat = "Pakan dan Obat";
@@ -65,8 +66,9 @@ class Breadcrumb extends Component
             ],
 
             //chickens
-            'admin.chickens.index' => [
-                ['title' => 'Kelompok Ayam', 'url' => null],
+            'admin.houses.chickens.index' => [
+                ['title' => $this->kelompok, 'url' => null],
+                ['title' => $this->ayam, 'url' => null],
             ],
 
             //flocks

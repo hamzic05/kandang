@@ -77,7 +77,7 @@ Route::prefix('admin')
         Route::resource('zones', ZoneChickenController::class);
 
         //chickens
-        Route::resource('chickens', ChickenController::class);
+          Route::resource('chickens', ChickenController::class)->except(['show', 'destroy']);
 
         //feed
         Route::delete('feed/bulk-destroy', [FeedController::class, 'bulkDestroy'])->name('feed.bulkDestroy');
@@ -86,9 +86,9 @@ Route::prefix('admin')
         //Route::resource('flocks', FlockController::class)->except(['show']);
         Route::resource('flocks', FlockController::class);
         //medicine
-
+    
         Route::delete('medicine/bulk-destroy', [MedicineController::class, 'bulkDestroy'])->name('medicine.bulk-destroy');
-       
+
         Route::resource('medicine', MedicineController::class);
 
         //Lamp

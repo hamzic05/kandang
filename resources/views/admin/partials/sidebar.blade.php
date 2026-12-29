@@ -1,27 +1,29 @@
 @php
-  $isDashboardActive = request()->routeIs('admin.dashboard.*');
-  //Status dropdown utama
-  $isChickenHousesActive = request()->routeIs([
-    'admin.houses.*',
-    'admin.zones.*',
-   ]);
-  $isChickenActive = request()->routeIs([
-    'admin.flocks.*'
-  ]);
+    $isDashboardActive = request()->routeIs('admin.dashboard.*');
 
-  $isHealthActive = request()->routeIs('admin.health.*');
-  $isFeedActive = request()->routeIs('admin.feed.*');
-  $isMedicineActive = request()->routeIs('admin.medicine.*');
-  $isIotControllActive = request()->routeIs('admin.iot-controll.*');
-  $isHouseActive = request()->routeIs('admin.houses.*');
-  $isChickenMenuActive = request()->routeIs('admin.flocks.*');
-  $isZoneActive = request()->routeIs('admin.zones.*');
+    // Status menu Kandang dan Zona
+    $isZonesActive = request()->routeIs([
+        'admin.zones.*',
+        'admin.houses.zones.*',
+    ]);
 
-  $isLampActive = request()->routeIs('admin.lamp.*');
+    $isChickenHousesActive = request()->routeIs('admin.houses.*')
+        && !request()->routeIs('admin.houses.zones.*');
 
-  $isFeedAndMedicineActive = $isFeedActive || $isMedicineActive;
-  $isIotActive = $isLampActive;
+    // Status menu Kelompok dan Ayam
+    $isFlocksMenuActive = request()->routeIs('admin.flocks.*');
+    $isChickenMenuActive = request()->routeIs('admin.chickens.*');
 
+    $isChickenActive = $isFlocksMenuActive || $isChickenMenuActive;
+
+    // Status menu lainnya
+    $isHealthActive = request()->routeIs('admin.health.*');
+    $isFeedActive = request()->routeIs('admin.feed.*');
+    $isMedicineActive = request()->routeIs('admin.medicine.*');
+    $isLampActive = request()->routeIs('admin.lamp.*');
+
+    $isFeedAndMedicineActive = $isFeedActive || $isMedicineActive;
+    $isIotActive = $isLampActive;
 @endphp
 
 <aside id="sidebar"
@@ -31,25 +33,48 @@
     <span class="font-display text-[19px] font-bold">Kandang Harian</span>
   </a>
 
-  <x-ui.nav-item :route="route('admin.dashboard.index')" :is_active="$isDashboardActive" name="Dashboard"></x-ui.nav-item>
+  <x-ui.nav-item :route="route('admin.dashboard.index')" :is_active="$isDashboardActive"
+    name="Dashboard"></x-ui.nav-item>
   <x-ui.nav-item :route="'#'" :is_active="$isHealthActive" name="Kesehatan"></x-ui.nav-item>
 
-  <x-ui.nav-group name="Kandang" :is_active="$isChickenHousesActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
-    <x-ui.nav-item :route="route('admin.houses.index')" :is_active="$isHouseActive" name="Kandang Ayam"></x-ui.nav-item>
-    <x-ui.nav-item :route="route('admin.zones.index')" :is_active="$isZoneActive" name="Zone Kandang"></x-ui.nav-item>
+  
+<x-ui.nav-group
+    name="Kandang"
+    :is_active="$isChickenHousesActive || $isZonesActive"
+    end_icon="fa-folder-closed"
+    end_icon_target="fa-folder-open">
+
+    <x-ui.nav-item
+        :route="route('admin.houses.index')"
+        :is_active="$isChickenHousesActive"
+        name="Kandang Ayam">
+    </x-ui.nav-item>
+
+    <x-ui.nav-item
+        :route="route('admin.zones.index')"
+        :is_active="$isZonesActive"
+        name="Zone Kandang">
+    </x-ui.nav-item>
+
+</x-ui.nav-group>
+
+
+  <x-ui.nav-group name="Kelompok" :is_active="$isChickenActive" end_icon="fa-folder-closed"
+    end_icon_target="fa-folder-open">
+    <x-ui.nav-item :route="route('admin.flocks.index')" :is_active="$isFlocksMenuActive"
+      name="Kelompok Ayam"></x-ui.nav-item>
+    <x-ui.nav-item :route="route('admin.chickens.index')" :is_active="$isChickenMenuActive"
+      name="Data Ayam"></x-ui.nav-item>
   </x-ui.nav-group>
 
-  <x-ui.nav-group name="Kelompok" :is_active="$isChickenActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
-    <x-ui.nav-item :route="route('admin.flocks.index')" :is_active="$isChickenMenuActive" name="Kelompok Ayam"></x-ui.nav-item>
-    <x-ui.nav-item :route="route('admin.zones.index')" :is_active="$isZoneActive" name="Data Ayam"></x-ui.nav-item>
-  </x-ui.nav-group>
-
-  <x-ui.nav-group name="Pakan dan Obat" :is_active="$isFeedAndMedicineActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+  <x-ui.nav-group name="Pakan dan Obat" :is_active="$isFeedAndMedicineActive" end_icon="fa-folder-closed"
+    end_icon_target="fa-folder-open">
     <x-ui.nav-item :route="route('admin.feed.index')" :is_active="$isFeedActive" name="Pakan"></x-ui.nav-item>
     <x-ui.nav-item :route="route('admin.medicine.index')" :is_active="$isMedicineActive" name="Obat"></x-ui.nav-item>
   </x-ui.nav-group>
 
-  <x-ui.nav-group name="Kontrol IOT" :is_active="$isIotActive" end_icon="fa-folder-closed" end_icon_target="fa-folder-open">
+  <x-ui.nav-group name="Kontrol IOT" :is_active="$isIotActive" end_icon="fa-folder-closed"
+    end_icon_target="fa-folder-open">
     <x-ui.nav-item :route="route('admin.lamp.index')" :is_active="$isLampActive" name="Lampu"></x-ui.nav-item>
   </x-ui.nav-group>
 

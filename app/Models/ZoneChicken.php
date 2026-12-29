@@ -19,4 +19,9 @@ public function houses()
     {
         return $this->belongsTo(Houses::class, 'house_id');
     }
+
+public function chickens()
+    {
+        return $this->hasMany(Chicken::class, 'current_zone_id');
+    }
 }
