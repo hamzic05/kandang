@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -52,7 +53,15 @@
         </script>
     @endif
 </body>
-<script data-dash="data" type="applicaton/json">{"tanggal": "{{ now('Asia/Jakarta')->format('Y-m-d') }}"}</script>
+<script data-dash="data" type="applicaton/json">
+    {"tanggal": "{{ now('Asia/Jakarta')->format('Y-m-d') }}"};
+</script>
+
+<script>
+    window.lampConfigUrl = @json(route('admin.lamp.config.update'));
+    window.lampStatusUrl = @json(route('admin.lamp.status'));
+    window.lampToggleUrl = @json(route('admin.lamp.toggle'));
+</script>
 
 
 </html>

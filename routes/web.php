@@ -93,4 +93,7 @@ Route::prefix('admin')
 
         //Lamp
         Route::resource('lamp', LampController::class);
+        Route::get('lamp-status', [LampController::class, 'status'])->name('lamp.status');
+        Route::post('lamp-toggle', [LampController::class, 'toggle'])->name('lamp.toggle');
+        Route::put('lamp-config', [LampController::class, 'updateConfig'])->name('lamp.config.update');
     });
